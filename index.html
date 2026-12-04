@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>استوديو إخراج الدرامات والمانهوا AI</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --card: #151a24;
+    --card2: #1e2533;
+    --accent: #00d2ff;
+    --accent2: #7b2cbf;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --danger: #ef4444;
+    --success: #10b981;
+    --border: #2a3447;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  html, body { background: var(--bg); color: var(--text); overflow-x: hidden; width: 100%; min-height: 100vh; }
+  
+  header {
+    background: linear-gradient(135deg, #111827, #1e1b4b);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 16px; font-weight: 800; color: var(--accent); }
+  header span { font-size: 11px; color: var(--muted); }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 53px;
+    z-index: 99;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 12px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(0, 210, 255, 0.06); }
+
+  .container { padding: 14px; max-width: 700px; margin: 0 auto; padding-bottom: 70px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card h2 { font-size: 15px; margin-bottom: 10px; color: #fff; display: flex; align-items: center; gap: 6px; }
+
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; margin-top: 10px; }
+  input, select, textarea {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 75px; }
+
+  .btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #0077b6); color: #000; }
+  .btn-purple { background: linear-gradient(135deg, #9d4edd, #5a189a); color: #fff; }
+  .btn-success { background: var(--success); color: #000; }
+  .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; width: auto; margin-top: 0; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; margin-top: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* شاشة العرض السينمائية */
+  .stage-wrapper {
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    position: relative;
+    margin-bottom: 12px;
+  }
+  canvas {
+    width: 100%;
+    display: block;
+    background: #05070a;
+  }
+  .controls-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* بطاقات الشخصيات والمشاهد */
+  .item-row {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .char-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    background: #0f172a;
+    flex-shrink: 0;
+  }
+  .item-info { flex: 1; min-width: 0; }
+  .item-info h4 { font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-info p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    background: rgba(0, 210, 255, 0.15);
+    color: var(--accent);
+    margin-left: 4px;
+  }
+
+  .status-box {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--success);
+    color: var(--success);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🎬 استوديو الدراما الذكي AI</h1>
+    <span>صناعة المسلسلات والحلقات والمانهوا</span>
+  </div>
+  <select id="aspectRatio" style="width:auto; padding:6px; font-size:12px;" onchange="resizeCanvas()">
+    <option value="16:9">عرضي 16:9 (سينما)</option>
+    <option value="9:16">طولي 9:16 (تيك توك/ريلز)</option>
+  </select>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('studio', this)">🎥 الاستوديو</button>
+  <button class="tab-btn" onclick="switchTab('scenes', this)">🎞️ المشاهد</button>
+  <button class="tab-btn" onclick="switchTab('chars', this)">👤 الشخصيات</button>
+  <button class="tab-btn" onclick="switchTab('ai-script', this)">✨ مولّد النص</button>
+</div>
+
+<div class="container">
+
+  <!-- 1. قسم الاستوديو والعرض -->
+  <div id="studio" class="section active">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0;">📺 شاشة العرض والإخراج</h2>
+        <select id="episodeSelect" style="width:auto; padding:5px 8px; font-size:12px;" onchange="changeEpisode()"></select>
+      </div>
+
+      <div class="stage-wrapper">
+        <canvas id="dramaCanvas" width="640" height="360"></canvas>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label style="margin-top:0;">فلتر الصورة البصري</label>
+          <select id="visualFilter">
+            <option value="none">طبيعي سينمائي</option>
+            <option value="manhwa">ستايل مانهوا / أنمي مشبع</option>
+            <option value="noir">درامي مظلم (Noir)</option>
+            <option value="cyber">خيال علمي أزرق (Nano)</option>
+            <option value="vintage">كلاسيكي دافئ</option>
+          </select>
+        </div>
+        <div>
+          <label style="margin-top:0;">الموسيقى التصويرية</label>
+          <select id="bgmMode">
+            <option value="epic">ملحمي / قتالي</option>
+            <option value="sad">حزين / درامي</option>
+            <option value="mystery">غموض وتشويق</option>
+            <option value="none">بدون موسيقى</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button class="btn btn-primary" onclick="playEpisode()">▶️ تشغيل الحلقة</button>
+        <button class="btn btn-purple" onclick="stopEpisode()">⏹️ إيقاف</button>
+        <button class="btn btn-success" onclick="exportVideo()">💾 تصدير فيديو</button>
+      </div>
+      <div id="exportStatus" class="status-box"></div>
+    </div>
+
+    <!-- إدارة الحلقات -->
+    <div class="card">
+      <h2>📁 إدارة حلقات المسلسل</h2>
+      <div class="grid-2">
+        <input type="text" id="newEpName" placeholder="اسم الحلقة الجديدة...">
+        <button class="btn btn-primary" style="margin-top:0;" onclick="addEpisode()">+ إضافة حلقة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. قسم بناء المشاهد -->
+  <div id="scenes" class="section">
+    <div class="card">
+      <h2>➕ إضافة مشهد جديد للحلقة الحالية</h2>
+      
+      <label>اختر الشخصية المتحدثة</label>
+      <select id="sceneChar"></select>
+
+      <label>نص الحوار أو السرد (سيظهر كترجمة ويُنطق صوتياً)</label>
+      <textarea id="sceneText" placeholder="اكتب حوار الشخصية هنا..."></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label>خلفية المشهد المولّدة</label>
+          <select id="sceneBgType">
+            <option value="rain_forest">غابة ممطرة ليلية (موريم)</option>
+            <option value="nano_lab">بوابة طاقة زرقاء (نانو)</option>
+            <option value="academy">ساحة تدريب ومعبد قديم</option>
+            <option value="palace">قصر ليلي فاخر</option>
+            <option value="custom">صورة مخصصة من جهازي</option>
+          </select>
+        </div>
+        <div>
+          <label>المؤثرات وحركة الكاميرا</label>
+          <select id="sceneEffect">
+            <option value="zoom_in">تكبير تدريجي (Zoom In)</option>
+            <option value="shake">اهتزاز قتالي (Shake)</option>
+            <option value="rain">مطر غزير (Rain)</option>
+            <option value="energy">شرار وطاقة (Nano Sparks)</option>
+            <option value="flash">وميض برق (Thunder)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>رفع صورة خلفية مخصصة (اختياري)</label>
+      <input type="file" id="sceneBgUpload" accept="image/*">
+
+      <div class="grid-2">
+        <div>
+          <label>مدة المشهد (بالثواني)</label>
+          <input type="number" id="sceneDuration" value="5" min="2" max="20">
+        </div>
+        <div>
+          <label>لغة النطق الصوتي</label>
+          <select id="sceneLang">
+            <option value="ar-SA">العربية</option>
+            <option value="en-US">الإنجليزية (English)</option>
+            <option value="mute">صامت (نص فقط)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="addScene()">🎬 إضافة المشهد إلى الحلقة</button>
+    </div>
+
+    <div class="card">
+      <h2>🎞️ تسلسل مشاهد الحلقة (<span id="sceneCount">0</span>)</h2>
+      <div id="scenesList"></div>
+    </div>
+  </div>
+
+  <!-- 3. قسم الشخصيات والوجوه -->
+  <div id="chars" class="section">
+    <div class="card">
+      <h2>👤 إضافة شخصية / وجه جديد</h2>
+      <label>اسم الشخصية</label>
+      <input type="text" id="charName" placeholder="مثال: تشون يو وون">
+
+      <label>الدور أو الوصف</label>
+      <input type="text" id="charRole" placeholder="مثال: بطل القصة - وريث الطائفة">
+
+      <div class="grid-2">
+        <div>
+          <label>صورة الوجه / الشخصية</label>
+          <input type="file" id="charImgInput" accept="image/*">
+        </div>
+        <div>
+          <label>نبرة الصوت</label>
+          <select id="charPitch">
+            <option value="1.0">طبيعي متزن</option>
+            <option value="0.75">عميق / فخم (بطل/شرير)</option>
+            <option value="1.35">حاد / آلي (نظام النانو)</option>
+            <option value="1.2">ناعم / شاب</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="addCharacter()">+ حفظ الشخصية</button>
+    </div>
+
+    <div class="card">
+      <h2>🎭 طاقم الشخصيات المحفوظة</h2>
+      <div id="charsList"></div>
+    </div>
+  </div>
+
+  <!-- 4. قسم مولد السيناريو الذكي -->
+  <div id="ai-script" class="section">
+    <div class="card">
+      <h2>✨ تحويل قصة أو فكرة إلى مشاهد تلقائياً</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        اكتب فكرة الحلقة أو الصق نصاً (سطر لكل مشهد)، وسيقوم المحرك بتقسيمه تلقائياً إلى مشاهد جاهزة للتصوير!
+      </p>
+      <label>موضوع أو نص القصة</label>
+      <textarea id="bulkScript" style="min-height:140px;" placeholder="مثال:
+في ليلة ممطرة، كان الأمير المنبوذ يركض في الغابة هرباً من القتلة.
+فجأة ظهرت بوابة زرقاء من المستقبل ونزل منها محارب غامض.
+تم حقن آلة النانو في جسده وبدأت جروحه بالشفاء فوراً.
+فتح عينيه بتوهج أزرق وقال: لقد حان دوري الآن!"></textarea>
+
+      <button class="btn btn-purple" onclick="autoGenerateScenes()">⚡ توليد مشاهد الحلقة تلقائياً</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  صنع من قبل إبراهيم إسماعيل
+</footer>
+
+<script>
+// قاعدة البيانات المحلية
+let appData = JSON.parse(localStorage.getItem('dramaStudioData')) || {
+  characters: [
+    {
+      id: 'c1',
+      name: 'تشون يو وون',
+      role: 'بطل المانهوا',
+      pitch: 0.9,
+      avatar: createDefaultAvatar('#00d2ff', 'بطل')
+    },
+    {
+      id: 'c2',
+      name: 'نظام النانو AI',
+      role: 'الذكاء الاصطناعي المستقبلي',
+      pitch: 1.4,
+      avatar: createDefaultAvatar('#7b2cbf', 'AI')
+    }
+  ],
+  episodes: [
+    {
+      id: 'ep1',
+      title: 'الحلقة 1: استيقاظ النانو',
+      scenes: [
+        {
+          id: 's1',
+          charId: 'c1',
+          text: 'في ليلة ممطرة ومظلمة، كنت وحيداً بلا قوة أمام سيوف القتلة...',
+          bgType: 'rain_forest',
+          customBg: null,
+          effect: 'rain',
+          duration: 5,
+          lang: 'ar-SA'
+        },
+        {
+          id: 's2',
+          charId: 'c2',
+          text: 'تم ربط آلة النانو من الجيل السابع بالمضيف. جاري شفاء الجروح وتفعيل الطاقة!',
+          bgType: 'nano_lab',
+          customBg: null,
+          effect: 'energy',
+          duration: 5,
+          lang: 'ar-SA'
+        },
+        {
+          id: 's3',
+          charId: 'c1',
+          text: 'هذه القوة... كل من أهانني في الأكاديمية سيدفع الثمن الآن!',
+          bgType: 'academy',
+          customBg: null,
+          effect: 'shake',
+          duration: 5,
+          lang: 'ar-SA'
+        }
+      ]
+    }
+  ],
+  currentEpId: 'ep1'
+};
+
+function createDefaultAvatar(color, label) {
+  const c = document.createElement('canvas');
+  c.width = 120; c.height = 120;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 120, 120);
+  ctx.beginPath();
+  ctx.arc(60, 48, 24, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(60, 115, 42, Math.PI, 0);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, 60, 53);
+  return c.toDataURL();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('dramaStudioData', JSON.stringify(appData));
+  } catch (e) {
+    alert('الذاكرة ممتلئة بسبب حجم الصور الكبير، يفضل استخدام صور أصغر.');
+  }
+}
+
+// التنقل بين التبويبات
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// تحديث الواجهات
+function renderAll() {
+  // الحلقات
+  const epSelect = document.getElementById('episodeSelect');
+  epSelect.innerHTML = '';
+  appData.episodes.forEach(ep => {
+    const opt = document.createElement('option');
+    opt.value = ep.id;
+    opt.textContent = ep.title;
+    if (ep.id === appData.currentEpId) opt.selected = true;
+    epSelect.appendChild(opt);
+  });
+
+  // الشخصيات
+  const charSelect = document.getElementById('sceneChar');
+  const charsList = document.getElementById('charsList');
+  charSelect.innerHTML = '';
+  charsList.innerHTML = '';
+
+  appData.characters.forEach(ch => {
+    const opt = document.createElement('option');
+    opt.value = ch.id;
+    opt.textContent = ch.name;
+    charSelect.appendChild(opt);
+
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+      <img src="${ch.avatar}" class="char-avatar">
+      <div class="item-info">
+        <h4>${ch.name}</h4>
+        <p>${ch.role} • نبرة الصوت: ${ch.pitch}</p>
+      </div>
+      <button class="btn btn-danger" onclick="deleteChar('${ch.id}')">حذف</button>
+    `;
+    charsList.appendChild(row);
+  });
+
+  // المشاهد
+  const currentEp = getCurrentEpisode();
+  const scenesList = document.getElementById('scenesList');
+  document.getElementById('sceneCount').textContent = currentEp.scenes.length;
+  scenesList.innerHTML = '';
+
+  currentEp.scenes.forEach((sc, index) => {
+    const char = appData.characters.find(c => c.id === sc.charId) || { name: 'راوي', avatar: '' };
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+      <div class="item-info">
+        <h4><span class="badge">#${index + 1}</span> ${char.name} <span class="badge">${sc.duration}ث</span></h4>
+        <p>${sc.text}</p>
+      </div>
+      <button class="btn btn-danger" onclick="deleteScene('${sc.id}')">حذف</button>
+    `;
+    scenesList.appendChild(row);
+  });
+
+  drawPreviewFrame();
+}
+
+function getCurrentEpisode() {
+  return appData.episodes.find(e => e.id === appData.currentEpId) || appData.episodes[0];
+}
+
+function changeEpisode() {
+  appData.currentEpId = document.getElementById('episodeSelect').value;
+  saveData();
+  renderAll();
+}
+
+function addEpisode() {
+  const title = document.getElementById('newEpName').value.trim();
+  if (!title) return;
+  const newEp = { id: 'ep_' + Date.now(), title, scenes: [] };
+  appData.episodes.push(newEp);
+  appData.currentEpId = newEp.id;
+  document.getElementById('newEpName').value = '';
+  saveData();
+  renderAll();
+}
+
+// إضافة شخصية مع صورة
+function addCharacter() {
+  const name = document.getElementById('charName').value.trim();
+  const role = document.getElementById('charRole').value.trim() || 'شخصية درامية';
+  const pitch = parseFloat(document.getElementById('charPitch').value);
+  const fileInput = document.getElementById('charImgInput');
+
+  if (!name) return alert('يرجى إدخال اسم الشخصية');
+
+  const finishAdd = (avatarData) => {
+    appData.characters.push({
+      id: 'c_' + Date.now(),
+      name,
+      role,
+      pitch,
+      avatar: avatarData
+    });
+    document.getElementById('charName').value = '';
+    document.getElementById('charRole').value = '';
+    fileInput.value = '';
+    saveData();
+    renderAll();
+  };
+
+  if (fileInput.files && fileInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = (e) => resizeImage(e.target.result, 200, 200, finishAdd);
+    reader.readAsDataURL(fileInput.files[0]);
+  } else {
+    finishAdd(createDefaultAvatar('#00d2ff', name.slice(0, 6)));
+  }
+}
+
+function deleteChar(id) {
+  if (appData.characters.length <= 1) return alert('يجب بقاء شخصية واحدة على الأقل');
+  appData.characters = appData.characters.filter(c => c.id !== id);
+  saveData();
+  renderAll();
+}
+
+// إضافة مشهد
+function addScene() {
+  const charId = document.getElementById('sceneChar').value;
+  const text = document.getElementById('sceneText').value.trim();
+  const bgType = document.getElementById('sceneBgType').value;
+  const effect = document.getElementById('sceneEffect').value;
+  const duration = parseInt(document.getElementById('sceneDuration').value) || 5;
+  const lang = document.getElementById('sceneLang').value;
+  const bgFile = document.getElementById('sceneBgUpload');
+
+  if (!text) return alert('اكتب نص الحوار أو السرد أولاً');
+
+  const saveScene = (customBgData) => {
+    const ep = getCurrentEpisode();
+    ep.scenes.push({
+      id: 's_' + Date.now(),
+      charId,
+      text,
+      bgType: customBgData ? 'custom' : bgType,
+      customBg: customBgData,
+      effect,
+      duration,
+      lang
+    });
+    document.getElementById('sceneText').value = '';
+    bgFile.value = '';
+    saveData();
+    renderAll();
+    alert('تمت إضافة المشهد بنجاح!');
+  };
+
+  if (bgFile.files && bgFile.files[0]) {
+    const reader = new FileReader();
+    reader.onload = (e) => resizeImage(e.target.result, 640, 360, saveScene);
+    reader.readAsDataURL(bgFile.files[0]);
+  } else {
+    saveScene(null);
+  }
+}
+
+function deleteScene(id) {
+  const ep = getCurrentEpisode();
+  ep.scenes = ep.scenes.filter(s => s.id !== id);
+  saveData();
+  renderAll();
+}
+
+// توليد المشاهد تلقائياً من نص طويل
+function autoGenerateScenes() {
+  const raw = document.getElementById('bulkScript').value.trim();
+  if (!raw) return alert('اكتب القصة أو المشاهد أولاً');
+  const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  const ep = getCurrentEpisode();
+  const bgs = ['rain_forest', 'nano_lab', 'academy', 'palace'];
+  const fxs = ['zoom_in', 'energy', 'rain', 'shake'];
+
+  lines.forEach((line, idx) => {
+    const char = appData.characters[idx % appData.characters.length];
+    ep.scenes.push({
+      id: 's_' + Date.now() + '_' + idx,
+      charId: char.id,
+      text: line,
+      bgType: bgs[idx % bgs.length],
+      customBg: null,
+      effect: fxs[idx % fxs.length],
+      duration: Math.max(4, Math.min(10, Math.ceil(line.length / 12))),
+      lang: 'ar-SA'
+    });
+  });
+
+  document.getElementById('bulkScript').value = '';
+  saveData();
+  renderAll();
+  switchTab('studio', document.querySelector('.tab-btn'));
+  alert(`تم توليد ${lines.length} مشاهد درامية بنجاح!`);
+}
+
+function resizeImage(dataUrl, maxW, maxH, callback) {
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = maxW; c.height = maxH;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, maxW, maxH);
+    callback(c.toDataURL('image/jpeg', 0.8));
+  };
+  img.src = dataUrl;
+}
+
+// ================= محرك الإخراج البصري والصوتي =================
+const canvas = document.getElementById('dramaCanvas');
+const ctx = canvas.getContext('2d');
+let isPlaying = false;
+let animFrameId = null;
+let audioCtx = null;
+let bgmInterval = null;
+const imgCache = {};
+
+function resizeCanvas() {
+  const ratio = document.getElementById('aspectRatio').value;
+  if (ratio === '9:16') {
+    canvas.width = 360;
+    canvas.height = 640;
+  } else {
+    canvas.width = 640;
+    canvas.height = 360;
+  }
+  drawPreviewFrame();
+}
+
+function loadCachedImage(src) {
+  if (!src) return null;
+  if (imgCache[src]) return imgCache[src];
+  const img = new Image();
+  img.src = src;
+  imgCache[src] = img;
+  return img;
+}
+
+// رسم خلفيات مولّدة بالذكاء الاصطناعي البصري
+function drawGeneratedBackground(type, w, h, time) {
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  if (type === 'rain_forest') {
+    grad.addColorStop(0, '#090d16');
+    grad.addColorStop(1, '#1b2838');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    // أشجار ظلّية
+    ctx.fillStyle = '#05080f';
+    for (let i = 0; i < 8; i++) {
+      const x = (i * (w / 7));
+      ctx.fillRect(x, h * 0.2, 18, h * 0.8);
+    }
+  } else if (type === 'nano_lab') {
+    grad.addColorStop(0, '#020617');
+    grad.addColorStop(1, '#0c4a6e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    // دوائر طاقة النانو
+    ctx.strokeStyle = 'rgba(0, 210, 255, 0.35)';
+    ctx.lineWidth = 2;
+    for (let r = 30; r < w * 0.6; r += 35) {
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, r + Math.sin(time * 3) * 5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  } else if (type === 'academy') {
+    grad.addColorStop(0, '#27130a');
+    grad.addColorStop(1, '#78350f');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    // أعمدة معبد
+    ctx.fillStyle = '#1c0d06';
+    ctx.fillRect(w * 0.1, h * 0.15, 28, h * 0.85);
+    ctx.fillRect(w * 0.85, h * 0.15, 28, h * 0.85);
+  } else {
+    grad.addColorStop(0, '#1e1b4b');
+    grad.addColorStop(1, '#311042');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+}
+
+// رسم المؤثرات
+function drawEffects(effect, w, h, time) {
+  if (effect === 'rain') {
+    ctx.strokeStyle = 'rgba(180, 220, 255, 0.45)';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 65; i++) {
+      const rx = (i * 53 + time * 300) % w;
+      const ry = (i * 97 + time * 700) % h;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 4, ry + 16);
+      ctx.stroke();
+    }
+  } else if (effect === 'energy') {
+    ctx.fillStyle = '#00f2fe';
+    for (let i = 0; i < 30; i++) {
+      const px = (Math.sin(time * 2 + i) * 0.5 + 0.5) * w;
+      const py = (Math.cos(time * 1.5 + i * 2) * 0.5 + 0.5) * h;
+      ctx.beginPath();
+      ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (effect === 'flash') {
+    if (Math.sin(time * 12) > 0.92) {
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
+}
+
+function renderSceneFrame(scene, progress, time) {
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.save();
+
+  // الفلتر البصري
+  const filter = document.getElementById('visualFilter').value;
+  if (filter === 'manhwa') ctx.filter = 'contrast(125%) saturate(145%)';
+  else if (filter === 'noir') ctx.filter = 'grayscale(90%) contrast(140%)';
+  else if (filter === 'cyber') ctx.filter = 'hue-rotate(180deg) saturate(150%)';
+  else if (filter === 'vintage') ctx.filter = 'sepia(55%) contrast(110%)';
+  else ctx.filter = 'none';
+
+  // حركة الكاميرا
+  if (scene.effect === 'zoom_in') {
+    const scale = 1 + progress * 0.15;
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(scale, scale);
+    ctx.translate(-w / 2, -h / 2);
+  } else if (scene.effect === 'shake') {
+    const dx = (Math.random() - 0.5) * 10;
+    const dy = (Math.random() - 0.5) * 10;
+    ctx.translate(dx, dy);
+  }
+
+  // رسم الخلفية
+  if (scene.bgType === 'custom' && scene.customBg) {
+    const bgImg = loadCachedImage(scene.customBg);
+    if (bgImg && bgImg.complete) ctx.drawImage(bgImg, 0, 0, w, h);
+  } else {
+    drawGeneratedBackground(scene.bgType, w, h, time);
+  }
+
+  // المؤثرات الجوية
+  drawEffects(scene.effect, w, h, time);
+  ctx.restore();
+
+  // رسم الشخصية المتحدثة
+  const char = appData.characters.find(c => c.id === scene.charId) || appData.characters[0];
+  if (char && char.avatar) {
+    const avImg = loadCachedImage(char.avatar);
+    if (avImg && avImg.complete) {
+      const size = Math.min(w, h) * 0.32;
+      const x = (w - size) / 2;
+      const y = h * 0.14 + Math.sin(time * 3) * 4;
+      
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(avImg, x, y, size, size);
+      ctx.restore();
+
+      ctx.strokeStyle = '#00d2ff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  // شريط الترجمة السينمائي السفلي
+  const boxH = h * 0.28;
+  const boxY = h - boxH - 12;
+  ctx.fillStyle = 'rgba(10, 14, 23, 0.85)';
+  ctx.fillRect(14, boxY, w - 28, boxH);
+  ctx.strokeStyle = '#00d2ff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(14, boxY, w - 28, boxH);
+
+  // اسم المتحدث
+  ctx.fillStyle = '#00d2ff';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(char ? char.name : '', w - 26, boxY + 22);
+
+  // نص الحوار (تأثير الكتابة التدريجية)
+  const visibleChars = Math.floor(scene.text.length * Math.min(1, progress * 1.6));
+  const currentText = scene.text.slice(0, visibleChars);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '14px sans-serif';
+  wrapCanvasText(ctx, currentText, w - 26, boxY + 46, w - 52, 20);
+}
+
+function wrapCanvasText(context, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '';
+  for (let n = 0; n < words.length; n++) {
+    const testLine = line + words[n] + ' ';
+    const metrics = context.measureText(testLine);
+    if (metrics.width > maxWidth && n > 0) {
+      context.fillText(line, x, y);
+      line = words[n] + ' ';
+      y += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  context.fillText(line, x, y);
+}
+
+function drawPreviewFrame() {
+  const ep = getCurrentEpisode();
+  if (ep && ep.scenes.length > 0) {
+    renderSceneFrame(ep.scenes[0], 1, 0);
+  } else {
+    ctx.fillStyle = '#0b0e14';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('أضف مشاهد للحلقة لبدء العرض', canvas.width / 2, canvas.height / 2);
+  }
+}
+
+// نطق الحوار صوتياً
+function speakLine(text, lang, pitch) {
+  if (!('speechSynthesis' in window) || lang === 'mute') return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.pitch = pitch || 1.0;
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+// موسيقى درامية مولّدة برمجياً
+function startDramaticMusic() {
+  const mode = document.getElementById('bgmMode').value;
+  if (mode === 'none') return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = mode === 'epic' ? [110, 130.8, 146.8, 164.8] :
+                  mode === 'sad' ? [220, 196, 174.6, 164.8] : [130.8, 138.6, 146.8, 130.8];
+    let step = 0;
+    bgmInterval = setInterval(() => {
+      if (!isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = mode === 'epic' ? 'sawtooth' : 'sine';
+      osc.frequency.value = notes[step % notes.length];
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.9);
+      step++;
+    }, 950);
+  } catch (e) {}
+}
+
+function stopDramaticMusic() {
+  clearInterval(bgmInterval);
+  if (audioCtx) {
+    audioCtx.close().catch(() => {});
+    audioCtx = null;
+  }
+}
+
+// تشغيل الحلقة كاملة
+function playEpisode(onComplete) {
+  const ep = getCurrentEpisode();
+  if (!ep || ep.scenes.length === 0) return alert('لا توجد مشاهد في هذه الحلقة');
+
+  stopEpisode();
+  isPlaying = true;
+  startDramaticMusic();
+
+  let sceneIdx = 0;
+  let sceneStartTime = performance.now();
+
+  const triggerSpeech = (idx) => {
+    const sc = ep.scenes[idx];
+    const ch = appData.characters.find(c => c.id === sc.charId);
+    speakLine(sc.text, sc.lang, ch ? ch.pitch : 1.0);
+  };
+
+  triggerSpeech(0);
+
+  function loop(now) {
+    if (!isPlaying) return;
+    const sc = ep.scenes[sceneIdx];
+    const elapsed = (now - sceneStartTime) / 1000;
+    const progress = Math.min(1, elapsed / sc.duration);
+
+    renderSceneFrame(sc, progress, now / 1000);
+
+    if (elapsed >= sc.duration) {
+      sceneIdx++;
+      if (sceneIdx >= ep.scenes.length) {
+        stopEpisode();
+        if (onComplete) onComplete();
+        return;
+      }
+      sceneStartTime = now;
+      triggerSpeech(sceneIdx);
+    }
+    animFrameId = requestAnimationFrame(loop);
+  }
+
+  animFrameId = requestAnimationFrame(loop);
+}
+
+function stopEpisode() {
+  isPlaying = false;
+  cancelAnimationFrame(animFrameId);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopDramaticMusic();
+}
+
+// تصدير الحلقة كملف فيديو قابل للتحميل
+function exportVideo() {
+  const ep = getCurrentEpisode();
+  if (!ep || ep.scenes.length === 0) return alert('أضف مشاهد أولاً للتصدير');
+
+  const status = document.getElementById('exportStatus');
+  status.style.display = 'block';
+  status.textContent = '⏳ جاري تصوير وتسجيل الحلقة كفيديو... انتظر حتى انتهاء العرض.';
+
+  const stream = canvas.captureStream(30);
+  const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  const chunks = [];
+
+  recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${ep.title}.webm`;
+    a.click();
+    status.textContent = '✅ تم تصدير الفيديو وحفظه بنجاح!';
+  };
+
+  recorder.start();
+  playEpisode(() => {
+    recorder.stop();
+  });
+}
+
+// تهيئة التطبيق عند الفتح
+renderAll();
+</script>
+</body>
+</html>
