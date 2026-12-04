@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>استوديو إخراج الدرامات والمانهوا AI</title>
+<title>استوديو الأنمي والدراما AI المتكامل</title>
 <style>
   :root {
-    --bg: #0b0e14;
-    --card: #151a24;
-    --card2: #1e2533;
-    --accent: #00d2ff;
-    --accent2: #7b2cbf;
-    --text: #f1f5f9;
+    --bg: #07090e;
+    --panel: #10141f;
+    --panel2: #181f30;
+    --accent: #00e5ff;
+    --pink: #ff2a85;
+    --purple: #9d4edd;
+    --gold: #ffb703;
+    --text: #f8fafc;
     --muted: #94a3b8;
-    --danger: #ef4444;
-    --success: #10b981;
-    --border: #2a3447;
+    --border: #263047;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   html, body { background: var(--bg); color: var(--text); overflow-x: hidden; width: 100%; min-height: 100vh; }
-  
+
   header {
-    background: linear-gradient(135deg, #111827, #1e1b4b);
-    padding: 14px 16px;
+    background: linear-gradient(135deg, #0f172a, #240b36);
+    padding: 12px 14px;
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
@@ -31,339 +31,366 @@
     top: 0;
     z-index: 100;
   }
-  header h1 { font-size: 16px; font-weight: 800; color: var(--accent); }
-  header span { font-size: 11px; color: var(--muted); }
+  header h1 { font-size: 15px; font-weight: 800; background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-  .tabs {
+  .nav-tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    background: var(--card);
+    background: var(--panel);
     border-bottom: 1px solid var(--border);
     position: sticky;
-    top: 53px;
+    top: 49px;
     z-index: 99;
   }
-  .tab-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    padding: 12px 4px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
+  .nav-btn {
+    background: none; border: none; color: var(--muted);
+    padding: 11px 2px; font-size: 11px; font-weight: 700;
+    cursor: pointer; border-bottom: 3px solid transparent;
   }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(0, 210, 255, 0.06); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(0, 229, 255, 0.08); }
 
-  .container { padding: 14px; max-width: 700px; margin: 0 auto; padding-bottom: 70px; }
-  .section { display: none; }
-  .section.active { display: block; }
+  .container { padding: 12px; max-width: 680px; margin: 0 auto; padding-bottom: 70px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
 
-  .card {
-    background: var(--card);
+  .box {
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
   }
-  .card h2 { font-size: 15px; margin-bottom: 10px; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .box-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
 
-  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; margin-top: 10px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin: 9px 0 4px; }
   input, select, textarea {
-    width: 100%;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    color: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 14px;
-    outline: none;
+    width: 100%; background: var(--panel2); border: 1px solid var(--border);
+    color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 13px; outline: none;
   }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   textarea { resize: vertical; min-height: 75px; }
 
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
   .btn {
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: 0.2s;
+    width: 100%; padding: 10px; border: none; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), #0077b6); color: #000; }
-  .btn-purple { background: linear-gradient(135deg, #9d4edd, #5a189a); color: #fff; }
-  .btn-success { background: var(--success); color: #000; }
-  .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; width: auto; margin-top: 0; }
-  .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; margin-top: 0; }
+  .btn-cyan { background: linear-gradient(135deg, #00e5ff, #0077b6); color: #000; }
+  .btn-pink { background: linear-gradient(135deg, #ff2a85, #9d4edd); color: #fff; }
+  .btn-gold { background: linear-gradient(135deg, #ffb703, #fb8500); color: #000; }
+  .btn-dark { background: var(--panel2); border: 1px solid var(--border); color: #fff; }
+  .btn-danger { background: #ef4444; color: #fff; width: auto; padding: 5px 9px; font-size: 11px; margin: 0; }
+  .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; margin: 0; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stage-box {
+    background: #000; border-radius: 12px; overflow: hidden;
+    border: 2px solid var(--border); position: relative;
+  }
+  canvas { width: 100%; display: block; background: #04060a; }
 
-  /* شاشة العرض السينمائية */
-  .stage-wrapper {
-    background: #000;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 2px solid var(--border);
-    position: relative;
-    margin-bottom: 12px;
+  .list-item {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  canvas {
-    width: 100%;
-    display: block;
-    background: #05070a;
+  .tag {
+    display: inline-block; padding: 2px 6px; border-radius: 5px;
+    font-size: 10px; background: rgba(0, 229, 255, 0.15); color: var(--accent);
   }
-  .controls-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-    margin-top: 10px;
+  .tag-pink { background: rgba(255, 42, 133, 0.18); color: var(--pink); }
+
+  .ai-chip {
+    display: inline-block; background: var(--panel2); border: 1px solid var(--accent);
+    color: var(--accent); padding: 6px 10px; border-radius: 20px; font-size: 11px;
+    margin: 4px 2px; cursor: pointer;
   }
 
-  /* بطاقات الشخصيات والمشاهد */
-  .item-row {
-    background: var(--card2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .char-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--accent);
-    background: #0f172a;
-    flex-shrink: 0;
-  }
-  .item-info { flex: 1; min-width: 0; }
-  .item-info h4 { font-size: 14px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .item-info p { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-  .badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-size: 10px;
-    background: rgba(0, 210, 255, 0.15);
-    color: var(--accent);
-    margin-left: 4px;
-  }
-
-  .status-box {
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid var(--success);
-    color: var(--success);
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    margin-top: 10px;
-    display: none;
-    text-align: center;
+  .status-msg {
+    background: rgba(0, 229, 255, 0.12); border: 1px solid var(--accent);
+    color: var(--accent); padding: 9px; border-radius: 8px; font-size: 12px;
+    margin-top: 10px; text-align: center; display: none;
   }
 
   footer {
-    text-align: center;
-    padding: 16px;
-    font-size: 12px;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    margin-top: 20px;
+    text-align: center; padding: 15px; font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 20px;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>🎬 استوديو الدراما الذكي AI</h1>
-    <span>صناعة المسلسلات والحلقات والمانهوا</span>
-  </div>
-  <select id="aspectRatio" style="width:auto; padding:6px; font-size:12px;" onchange="resizeCanvas()">
-    <option value="16:9">عرضي 16:9 (سينما)</option>
-    <option value="9:16">طولي 9:16 (تيك توك/ريلز)</option>
+  <h1>⚡ ANIME & DRAMA AI STUDIO</h1>
+  <select id="ratioSelect" style="width:auto; padding:5px; font-size:11px;" onchange="updateCanvasSize()">
+    <option value="16:9">عرضي 16:9 (أنمي)</option>
+    <option value="9:16">طولي 9:16 (دراما/تيك توك)</option>
   </select>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('studio', this)">🎥 الاستوديو</button>
-  <button class="tab-btn" onclick="switchTab('scenes', this)">🎞️ المشاهد</button>
-  <button class="tab-btn" onclick="switchTab('chars', this)">👤 الشخصيات</button>
-  <button class="tab-btn" onclick="switchTab('ai-script', this)">✨ مولّد النص</button>
+<div class="nav-tabs">
+  <button class="nav-btn active" onclick="openTab('tab-studio', this)">🎬 الاستوديو</button>
+  <button class="nav-btn" onclick="openTab('tab-scenes', this)">🎞️ المشاهد</button>
+  <button class="nav-btn" onclick="openTab('tab-chars', this)">👘 الشخصيات</button>
+  <button class="nav-btn" onclick="openTab('tab-ai', this)">🧠 كاتب AI</button>
 </div>
 
 <div class="container">
 
-  <!-- 1. قسم الاستوديو والعرض -->
-  <div id="studio" class="section active">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h2 style="margin:0;">📺 شاشة العرض والإخراج</h2>
-        <select id="episodeSelect" style="width:auto; padding:5px 8px; font-size:12px;" onchange="changeEpisode()"></select>
+  <!-- 1. الاستوديو وشاشة العرض -->
+  <div id="tab-studio" class="tab-pane active">
+    <div class="box">
+      <div class="box-title">
+        <span>📺 شاشة الإخراج الحي</span>
+        <select id="epSelector" style="width:auto; padding:4px 8px; font-size:11px;" onchange="switchEpisode()"></select>
       </div>
 
-      <div class="stage-wrapper">
-        <canvas id="dramaCanvas" width="640" height="360"></canvas>
+      <div class="stage-box">
+        <canvas id="stageCanvas" width="640" height="360"></canvas>
       </div>
 
+      <div class="grid-3">
+        <button class="btn btn-cyan" onclick="playDrama()">▶️ تشغيل الحلقة</button>
+        <button class="btn btn-dark" onclick="stopDrama()">⏹️ إيقاف</button>
+        <button class="btn btn-pink" onclick="recordAndExport()">💾 حفظ فيديو</button>
+      </div>
+      <div id="renderStatus" class="status-msg"></div>
+    </div>
+
+    <!-- خيارات الإخراج السريعة -->
+    <div class="box">
+      <div class="box-title">🎛️ إعدادات الإخراج والموسيقى</div>
       <div class="grid-2">
         <div>
-          <label style="margin-top:0;">فلتر الصورة البصري</label>
-          <select id="visualFilter">
-            <option value="none">طبيعي سينمائي</option>
-            <option value="manhwa">ستايل مانهوا / أنمي مشبع</option>
-            <option value="noir">درامي مظلم (Noir)</option>
-            <option value="cyber">خيال علمي أزرق (Nano)</option>
-            <option value="vintage">كلاسيكي دافئ</option>
+          <label style="margin-top:0;">فلتر الرسم والإضاءة</label>
+          <select id="globalFilter" onchange="drawStaticPreview()">
+            <option value="anime">أنمي ساطع عالي التباين</option>
+            <option value="murim">مانهوا موريم (مظلم وحاد)</option>
+            <option value="romance">دراما رومانسية دافئة</option>
+            <option value="cyber">خيال علمي نيون</option>
+            <option value="bw">مانجا أبيض وأسود</option>
           </select>
         </div>
         <div>
-          <label style="margin-top:0;">الموسيقى التصويرية</label>
-          <select id="bgmMode">
-            <option value="epic">ملحمي / قتالي</option>
-            <option value="sad">حزين / درامي</option>
-            <option value="mystery">غموض وتشويق</option>
+          <label style="margin-top:0;">الموسيقى التصويرية التلقائية</label>
+          <select id="musicStyle">
+            <option value="battle">قتال ملحمي (Epic Battle)</option>
+            <option value="emotional">دراما حزينة (Piano Sad)</option>
+            <option value="suspense">غموض وتشويق (Dark Tension)</option>
             <option value="none">بدون موسيقى</option>
           </select>
         </div>
       </div>
 
-      <div class="controls-bar">
-        <button class="btn btn-primary" onclick="playEpisode()">▶️ تشغيل الحلقة</button>
-        <button class="btn btn-purple" onclick="stopEpisode()">⏹️ إيقاف</button>
-        <button class="btn btn-success" onclick="exportVideo()">💾 تصدير فيديو</button>
-      </div>
-      <div id="exportStatus" class="status-box"></div>
-    </div>
-
-    <!-- إدارة الحلقات -->
-    <div class="card">
-      <h2>📁 إدارة حلقات المسلسل</h2>
+      <label>إضافة حلقة جديدة للمسلسل</label>
       <div class="grid-2">
-        <input type="text" id="newEpName" placeholder="اسم الحلقة الجديدة...">
-        <button class="btn btn-primary" style="margin-top:0;" onclick="addEpisode()">+ إضافة حلقة</button>
+        <input type="text" id="newEpTitle" placeholder="عنوان الحلقة الجديدة...">
+        <button class="btn btn-gold" style="margin-top:0;" onclick="createEpisode()">+ إنشاء حلقة</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. قسم بناء المشاهد -->
-  <div id="scenes" class="section">
-    <div class="card">
-      <h2>➕ إضافة مشهد جديد للحلقة الحالية</h2>
-      
-      <label>اختر الشخصية المتحدثة</label>
-      <select id="sceneChar"></select>
-
-      <label>نص الحوار أو السرد (سيظهر كترجمة ويُنطق صوتياً)</label>
-      <textarea id="sceneText" placeholder="اكتب حوار الشخصية هنا..."></textarea>
+  <!-- 2. إدارة المشاهد -->
+  <div id="tab-scenes" class="tab-pane">
+    <div class="box">
+      <div class="box-title">➕ إضافة وتعديل مشهد أنمي</div>
 
       <div class="grid-2">
         <div>
-          <label>خلفية المشهد المولّدة</label>
-          <select id="sceneBgType">
-            <option value="rain_forest">غابة ممطرة ليلية (موريم)</option>
-            <option value="nano_lab">بوابة طاقة زرقاء (نانو)</option>
-            <option value="academy">ساحة تدريب ومعبد قديم</option>
-            <option value="palace">قصر ليلي فاخر</option>
-            <option value="custom">صورة مخصصة من جهازي</option>
+          <label style="margin-top:0;">الشخصية المتحدثة</label>
+          <select id="scChar"></select>
+        </div>
+        <div>
+          <label style="margin-top:0;">تعبير الوجه بالمشهد</label>
+          <select id="scEmotion">
+            <option value="normal">طبيعي / واثق</option>
+            <option value="angry">غاضب / قتالي 😡</option>
+            <option value="happy">مبتسم / سعيد 😊</option>
+            <option value="shocked">مصدوم / متفاجئ 😲</option>
+            <option value="sad">حزين / يبكي 😢</option>
+            <option value="smirk">ابتسامة شريرة / باردة 😏</option>
+          </select>
+        </div>
+      </div>
+
+      <label>الحوار أو السرد (اضغط تحسين AI لتطوير الجملة تلقائياً)</label>
+      <textarea id="scText" placeholder="اكتب ما تقوله الشخصية هنا..."></textarea>
+      <button class="btn btn-pink btn-sm" style="margin-top:6px;" onclick="enhanceDialogueAI()">✨ تحسين الحوار درامياً بالـ AI</button>
+
+      <div class="grid-2">
+        <div>
+          <label>خلفية المشهد</label>
+          <select id="scBg">
+            <option value="sakura">حديقة أزهار الساكورا (أنمي)</option>
+            <option value="murim_rain">غابة الموريم الممطرة ليلاً</option>
+            <option value="nano_portal">بوابة النانو الزرقاء المستقبلية</option>
+            <option value="dojo">معبد وساحة تدريب السيوف</option>
+            <option value="rooftop">سطح مدرسة عند الغروب</option>
+            <option value="castle">قصر ملكي ليلي</option>
+            <option value="custom">صورة خلفية من جهازي</option>
           </select>
         </div>
         <div>
           <label>المؤثرات وحركة الكاميرا</label>
-          <select id="sceneEffect">
-            <option value="zoom_in">تكبير تدريجي (Zoom In)</option>
-            <option value="shake">اهتزاز قتالي (Shake)</option>
-            <option value="rain">مطر غزير (Rain)</option>
-            <option value="energy">شرار وطاقة (Nano Sparks)</option>
-            <option value="flash">وميض برق (Thunder)</option>
+          <select id="scFx">
+            <option value="zoom">تقريب كاميرا تدريجي (Zoom)</option>
+            <option value="aura_blue">هالة طاقة زرقاء حول الشخصية</option>
+            <option value="aura_red">هالة غضب حمراء + اهتزاز</option>
+            <option value="sakura_petals">تساقط أوراق الساكورا</option>
+            <option value="rain">مطر غزير وبرق</option>
+            <option value="sparks">شرار نار وطاقة</option>
           </select>
         </div>
       </div>
 
-      <label>رفع صورة خلفية مخصصة (اختياري)</label>
-      <input type="file" id="sceneBgUpload" accept="image/*">
+      <label>رفع صورة خلفية خاصة (اختياري)</label>
+      <input type="file" id="scCustomBg" accept="image/*">
 
-      <div class="grid-2">
+      <div class="grid-3">
         <div>
-          <label>مدة المشهد (بالثواني)</label>
-          <input type="number" id="sceneDuration" value="5" min="2" max="20">
+          <label>مكان الشخصية</label>
+          <select id="scPos">
+            <option value="center">في الوسط</option>
+            <option value="left">يسار الشاشة</option>
+            <option value="right">يمين الشاشة</option>
+          </select>
         </div>
         <div>
-          <label>لغة النطق الصوتي</label>
-          <select id="sceneLang">
+          <label>المدة (ثواني)</label>
+          <input type="number" id="scDur" value="5" min="2" max="25">
+        </div>
+        <div>
+          <label>لغة النطق</label>
+          <select id="scLang">
             <option value="ar-SA">العربية</option>
-            <option value="en-US">الإنجليزية (English)</option>
-            <option value="mute">صامت (نص فقط)</option>
+            <option value="ja-JP">ياباني (ستايل أنمي)</option>
+            <option value="en-US">إنجليزي</option>
           </select>
         </div>
       </div>
 
-      <button class="btn btn-primary" onclick="addScene()">🎬 إضافة المشهد إلى الحلقة</button>
+      <button class="btn btn-cyan" onclick="saveNewScene()">🎬 إضافة المشهد للحلقة</button>
     </div>
 
-    <div class="card">
-      <h2>🎞️ تسلسل مشاهد الحلقة (<span id="sceneCount">0</span>)</h2>
-      <div id="scenesList"></div>
+    <div class="box">
+      <div class="box-title">🎞️ قائمة مشاهد الحلقة (<span id="totalScenesCount">0</span>)</div>
+      <div id="sceneListContainer"></div>
     </div>
   </div>
 
-  <!-- 3. قسم الشخصيات والوجوه -->
-  <div id="chars" class="section">
-    <div class="card">
-      <h2>👤 إضافة شخصية / وجه جديد</h2>
-      <label>اسم الشخصية</label>
-      <input type="text" id="charName" placeholder="مثال: تشون يو وون">
-
-      <label>الدور أو الوصف</label>
-      <input type="text" id="charRole" placeholder="مثال: بطل القصة - وريث الطائفة">
+  <!-- 3. استوديو تصميم الشخصيات والأصوات -->
+  <div id="tab-chars" class="tab-pane">
+    <div class="box">
+      <div class="box-title">👘 صانع شخصيات الأنمي والأصوات</div>
 
       <div class="grid-2">
         <div>
-          <label>صورة الوجه / الشخصية</label>
-          <input type="file" id="charImgInput" accept="image/*">
+          <label style="margin-top:0;">اسم الشخصية</label>
+          <input type="text" id="chName" placeholder="مثال: ساكورا / تشون يو وون">
         </div>
         <div>
-          <label>نبرة الصوت</label>
-          <select id="charPitch">
-            <option value="1.0">طبيعي متزن</option>
-            <option value="0.75">عميق / فخم (بطل/شرير)</option>
-            <option value="1.35">حاد / آلي (نظام النانو)</option>
-            <option value="1.2">ناعم / شاب</option>
+          <label style="margin-top:0;">نوع الشخصية</label>
+          <select id="chGender">
+            <option value="boy">ولد / شاب أنمي 👦</option>
+            <option value="girl">بنية / فتاة أنمي 👧</option>
           </select>
         </div>
       </div>
 
-      <button class="btn btn-primary" onclick="addCharacter()">+ حفظ الشخصية</button>
+      <div class="grid-3">
+        <div>
+          <label>لون الشعر</label>
+          <input type="color" id="chHairColor" value="#1e293b" style="height:38px; padding:2px;">
+        </div>
+        <div>
+          <label>لون العيون</label>
+          <input type="color" id="chEyeColor" value="#00e5ff" style="height:38px; padding:2px;">
+        </div>
+        <div>
+          <label>لون الملابس</label>
+          <input type="color" id="chClothColor" value="#312e81" style="height:38px; padding:2px;">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>تصفيفة الشعر</label>
+          <select id="chHairStyle">
+            <option value="spiky">شعر أنمي شائك (بطل)</option>
+            <option value="long">شعر طويل منسدل</option>
+            <option value="ponytail">ذيل حصان قتالي</option>
+            <option value="bob">شعر قصير ناعم</option>
+          </select>
+        </div>
+        <div>
+          <label>الزي والملابس</label>
+          <select id="chOutfit">
+            <option value="murim">رداء فنون قتالية (موريم)</option>
+            <option value="school">زي أكاديمية / مدرسة أنمي</option>
+            <option value="royal">زي ملكي / أمير</option>
+            <option value="cyber">درع مستقبلي (نانو)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>اختر صوت الأنمي للشخصية (14 صوت ولد وبنية)</label>
+      <div style="display:flex; gap:8px;">
+        <select id="chVoicePreset">
+          <optgroup label="👦 أصوات أولاد / رجال أنمي">
+            <option value="boy_hero">ولد: بطل شونين متحمس</option>
+            <option value="boy_cold">ولد: بارد وهادئ (مثل ساسكي/ليفاي)</option>
+            <option value="boy_boss">رجل: زعيم طائفة عميق وفخم</option>
+            <option value="boy_villain">رجل: شرير غامض وساخر</option>
+            <option value="boy_kid">ولد: فتى صغير نشيط</option>
+            <option value="boy_nano">صوت: نظام النانو الآلي AI</option>
+            <option value="boy_narrator">صوت: راوي القصص الملحمي</option>
+          </optgroup>
+          <optgroup label="👧 أصوات بنات / فتيات أنمي">
+            <option value="girl_cute">بنية: لطيفة وناعمة (Kawaii)</option>
+            <option value="girl_warrior">بنية: محاربة قوية وجريئة</option>
+            <option value="girl_cold">بنية: أميرة باردة وذكية</option>
+            <option value="girl_energetic">بنية: مرحة ومفعمة بالحيوية</option>
+            <option value="girl_sad">بنية: حزينة ورقيقة الصوت</option>
+            <option value="girl_queen">امرأة: ملكة / سيدة الطائفة</option>
+            <option value="girl_little">بنية: طفلة صغيرة</option>
+          </optgroup>
+        </select>
+        <button class="btn btn-gold btn-sm" type="button" onclick="previewSelectedVoice()">🔊 تجربة الصوت</button>
+      </div>
+
+      <label>أو ارفع صورة وجه مخصصة للشخصية (اختياري)</label>
+      <input type="file" id="chCustomImg" accept="image/*">
+
+      <button class="btn btn-cyan" onclick="saveNewCharacter()">+ حفظ الشخصية في الطاقم</button>
     </div>
 
-    <div class="card">
-      <h2>🎭 طاقم الشخصيات المحفوظة</h2>
-      <div id="charsList"></div>
+    <div class="box">
+      <div class="box-title">🎭 الشخصيات الجاهزة والمحفوظة</div>
+      <div id="charListContainer"></div>
     </div>
   </div>
 
-  <!-- 4. قسم مولد السيناريو الذكي -->
-  <div id="ai-script" class="section">
-    <div class="card">
-      <h2>✨ تحويل قصة أو فكرة إلى مشاهد تلقائياً</h2>
+  <!-- 4. كاتب القصص والأفكار بالذكاء الاصطناعي -->
+  <div id="tab-ai" class="tab-pane">
+    <div class="box">
+      <div class="box-title">🧠 مولد القصص والأفكار بالذكاء الاصطناعي</div>
       <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
-        اكتب فكرة الحلقة أو الصق نصاً (سطر لكل مشهد)، وسيقوم المحرك بتقسيمه تلقائياً إلى مشاهد جاهزة للتصوير!
+        اختر نوع القصة ليقوم الذكاء الاصطناعي بكتابة سيناريو كامل مع حوارات بين الأولاد والبنات وتوزيع المشاهد والمؤثرات تلقائياً!
       </p>
-      <label>موضوع أو نص القصة</label>
-      <textarea id="bulkScript" style="min-height:140px;" placeholder="مثال:
-في ليلة ممطرة، كان الأمير المنبوذ يركض في الغابة هرباً من القتلة.
-فجأة ظهرت بوابة زرقاء من المستقبل ونزل منها محارب غامض.
-تم حقن آلة النانو في جسده وبدأت جروحه بالشفاء فوراً.
-فتح عينيه بتوهج أزرق وقال: لقد حان دوري الآن!"></textarea>
 
-      <button class="btn btn-purple" onclick="autoGenerateScenes()">⚡ توليد مشاهد الحلقة تلقائياً</button>
+      <div>
+        <span class="ai-chip" onclick="loadStoryTemplate('murim')">⚔️ قتال الموريم وآلة النانو</span>
+        <span class="ai-chip" onclick="loadStoryTemplate('romance')">🌸 دراما رومانسية تحت الساكورا</span>
+        <span class="ai-chip" onclick="loadStoryTemplate('betrayal')">🔥 انتقام البطل المطرود</span>
+        <span class="ai-chip" onclick="loadStoryTemplate('isekai')">🌀 الانتقال لعالم السحر</span>
+      </div>
+
+      <label>نص القصة الكامل (يمكنك التعديل عليه قبل التحويل)</label>
+      <textarea id="aiStoryBox" style="min-height:150px;" placeholder="اختر فكرة من الأعلى أو اكتب قصتك هنا..."></textarea>
+
+      <button class="btn btn-pink" onclick="convertStoryToAnime()">⚡ حوّل القصة إلى حلقة أنمي متحركة الآن</button>
     </div>
   </div>
 
@@ -374,659 +401,819 @@
 </footer>
 
 <script>
-// قاعدة البيانات المحلية
-let appData = JSON.parse(localStorage.getItem('dramaStudioData')) || {
+// إعدادات الأصوات الـ 14 (نبرة + سرعة + مؤثر صوتي)
+const VOICE_PRESETS = {
+  boy_hero: { label: 'ولد: بطل شونين', pitch: 1.05, rate: 1.02, gender: 'boy' },
+  boy_cold: { label: 'ولد: بارد وهادئ', pitch: 0.82, rate: 0.90, gender: 'boy' },
+  boy_boss: { label: 'رجل: زعيم طائفة عميق', pitch: 0.65, rate: 0.85, gender: 'boy' },
+  boy_villain: { label: 'رجل: شرير غامض', pitch: 0.72, rate: 0.95, gender: 'boy' },
+  boy_kid: { label: 'ولد: فتى صغير', pitch: 1.35, rate: 1.08, gender: 'boy' },
+  boy_nano: { label: 'نظام النانو الآلي AI', pitch: 1.45, rate: 1.12, gender: 'boy' },
+  boy_narrator: { label: 'راوي ملحمي', pitch: 0.78, rate: 0.92, gender: 'boy' },
+  girl_cute: { label: 'بنية: لطيفة وناعمة', pitch: 1.55, rate: 1.02, gender: 'girl' },
+  girl_warrior: { label: 'بنية: محاربة قوية', pitch: 1.28, rate: 1.05, gender: 'girl' },
+  girl_cold: { label: 'بنية: أميرة باردة', pitch: 1.22, rate: 0.92, gender: 'girl' },
+  girl_energetic: { label: 'بنية: مرحة ونشيطة', pitch: 1.62, rate: 1.12, gender: 'girl' },
+  girl_sad: { label: 'بنية: حزينة ورقيقة', pitch: 1.38, rate: 0.85, gender: 'girl' },
+  girl_queen: { label: 'امرأة: ملكة الطائفة', pitch: 1.15, rate: 0.90, gender: 'girl' },
+  girl_little: { label: 'بنية: طفلة صغيرة', pitch: 1.80, rate: 1.10, gender: 'girl' }
+};
+
+// قاعدة البيانات الافتراضية بشخصيات أنمي ولد وبنية
+let studioDB = JSON.parse(localStorage.getItem('animeStudioProDB')) || {
   characters: [
     {
-      id: 'c1',
-      name: 'تشون يو وون',
-      role: 'بطل المانهوا',
-      pitch: 0.9,
-      avatar: createDefaultAvatar('#00d2ff', 'بطل')
+      id: 'ch1', name: 'تشون يو وون', gender: 'boy',
+      hairColor: '#111827', eyeColor: '#00e5ff', clothColor: '#1e1b4b',
+      hairStyle: 'spiky', outfit: 'murim', voice: 'boy_cold', customImg: null
     },
     {
-      id: 'c2',
-      name: 'نظام النانو AI',
-      role: 'الذكاء الاصطناعي المستقبلي',
-      pitch: 1.4,
-      avatar: createDefaultAvatar('#7b2cbf', 'AI')
+      id: 'ch2', name: 'الأميرة ساكورا', gender: 'girl',
+      hairColor: '#ff4d94', eyeColor: '#a855f7', clothColor: '#831843',
+      hairStyle: 'long', outfit: 'royal', voice: 'girl_cute', customImg: null
+    },
+    {
+      id: 'ch3', name: 'نظام النانو AI', gender: 'boy',
+      hairColor: '#00e5ff', eyeColor: '#ffffff', clothColor: '#0f172a',
+      hairStyle: 'spiky', outfit: 'cyber', voice: 'boy_nano', customImg: null
     }
   ],
   episodes: [
     {
       id: 'ep1',
-      title: 'الحلقة 1: استيقاظ النانو',
+      title: 'الحلقة 1: لقاء تحت المطر والساكورا',
       scenes: [
         {
-          id: 's1',
-          charId: 'c1',
-          text: 'في ليلة ممطرة ومظلمة، كنت وحيداً بلا قوة أمام سيوف القتلة...',
-          bgType: 'rain_forest',
-          customBg: null,
-          effect: 'rain',
-          duration: 5,
-          lang: 'ar-SA'
+          id: 's1', charId: 'ch1', emotion: 'smirk',
+          text: 'مهما حاولوا إيقافي في هذه الأكاديمية... لن أنحني لأحد بعد اليوم!',
+          bg: 'murim_rain', customBg: null, fx: 'aura_blue', pos: 'center', dur: 5, lang: 'ar-SA'
         },
         {
-          id: 's2',
-          charId: 'c2',
-          text: 'تم ربط آلة النانو من الجيل السابع بالمضيف. جاري شفاء الجروح وتفعيل الطاقة!',
-          bgType: 'nano_lab',
-          customBg: null,
-          effect: 'energy',
-          duration: 5,
-          lang: 'ar-SA'
+          id: 's2', charId: 'ch2', emotion: 'shocked',
+          text: 'مستحيل! تلك الهالة الزرقاء المرعبة... من أين حصلت على هذه القوة؟',
+          bg: 'sakura', customBg: null, fx: 'sakura_petals', pos: 'center', dur: 5, lang: 'ar-SA'
         },
         {
-          id: 's3',
-          charId: 'c1',
-          text: 'هذه القوة... كل من أهانني في الأكاديمية سيدفع الثمن الآن!',
-          bgType: 'academy',
-          customBg: null,
-          effect: 'shake',
-          duration: 5,
-          lang: 'ar-SA'
+          id: 's3', charId: 'ch3', emotion: 'normal',
+          text: 'تحذير: تم رصد طاقة قتالية عالية تقترب. تفعيل وضع القتال الفائق!',
+          bg: 'nano_portal', customBg: null, fx: 'sparks', pos: 'center', dur: 5, lang: 'ar-SA'
         }
       ]
     }
   ],
-  currentEpId: 'ep1'
+  activeEpId: 'ep1'
 };
 
-function createDefaultAvatar(color, label) {
-  const c = document.createElement('canvas');
-  c.width = 120; c.height = 120;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, 120, 120);
-  ctx.beginPath();
-  ctx.arc(60, 48, 24, 0, Math.PI * 2);
-  ctx.fillStyle = color;
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(60, 115, 42, Math.PI, 0);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 14px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(label, 60, 53);
-  return c.toDataURL();
-}
-
-function saveData() {
+function saveDB() {
   try {
-    localStorage.setItem('dramaStudioData', JSON.stringify(appData));
+    localStorage.setItem('animeStudioProDB', JSON.stringify(studioDB));
   } catch (e) {
-    alert('الذاكرة ممتلئة بسبب حجم الصور الكبير، يفضل استخدام صور أصغر.');
+    alert('حجم الصور كبير جداً على ذاكرة المتصفح.');
   }
 }
 
-// التنقل بين التبويبات
-function switchTab(tabId, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(tabId).classList.add('active');
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }
 
-// تحديث الواجهات
-function renderAll() {
-  // الحلقات
-  const epSelect = document.getElementById('episodeSelect');
-  epSelect.innerHTML = '';
-  appData.episodes.forEach(ep => {
+function getActiveEpisode() {
+  return studioDB.episodes.find(e => e.id === studioDB.activeEpId) || studioDB.episodes[0];
+}
+
+// تحديث القوائم والواجهات
+function refreshUI() {
+  const epSel = document.getElementById('epSelector');
+  epSel.innerHTML = '';
+  studioDB.episodes.forEach(ep => {
     const opt = document.createElement('option');
     opt.value = ep.id;
     opt.textContent = ep.title;
-    if (ep.id === appData.currentEpId) opt.selected = true;
-    epSelect.appendChild(opt);
+    if (ep.id === studioDB.activeEpId) opt.selected = true;
+    epSel.appendChild(opt);
   });
 
-  // الشخصيات
-  const charSelect = document.getElementById('sceneChar');
-  const charsList = document.getElementById('charsList');
-  charSelect.innerHTML = '';
-  charsList.innerHTML = '';
+  const scChar = document.getElementById('scChar');
+  const charContainer = document.getElementById('charListContainer');
+  scChar.innerHTML = '';
+  charContainer.innerHTML = '';
 
-  appData.characters.forEach(ch => {
+  studioDB.characters.forEach(ch => {
     const opt = document.createElement('option');
     opt.value = ch.id;
-    opt.textContent = ch.name;
-    charSelect.appendChild(opt);
+    opt.textContent = `${ch.gender === 'girl' ? '👧' : '👦'} ${ch.name}`;
+    scChar.appendChild(opt);
 
-    const row = document.createElement('div');
-    row.className = 'item-row';
-    row.innerHTML = `
-      <img src="${ch.avatar}" class="char-avatar">
-      <div class="item-info">
-        <h4>${ch.name}</h4>
-        <p>${ch.role} • نبرة الصوت: ${ch.pitch}</p>
+    const vInfo = VOICE_PRESETS[ch.voice] || { label: ch.voice };
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = `
+      <div>
+        <strong style="font-size:13px;">${ch.gender === 'girl' ? '👧' : '👦'} ${ch.name}</strong>
+        <div style="margin-top:4px;">
+          <span class="tag ${ch.gender === 'girl' ? 'tag-pink' : ''}">${vInfo.label}</span>
+          <span class="tag">${ch.outfit}</span>
+        </div>
       </div>
-      <button class="btn btn-danger" onclick="deleteChar('${ch.id}')">حذف</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-gold btn-sm" onclick="testVoicePreset('${ch.voice}', '${ch.name}')">🔊</button>
+        <button class="btn btn-danger" onclick="removeCharacter('${ch.id}')">حذف</button>
+      </div>
     `;
-    charsList.appendChild(row);
+    charContainer.appendChild(div);
   });
 
-  // المشاهد
-  const currentEp = getCurrentEpisode();
-  const scenesList = document.getElementById('scenesList');
-  document.getElementById('sceneCount').textContent = currentEp.scenes.length;
-  scenesList.innerHTML = '';
+  const ep = getActiveEpisode();
+  document.getElementById('totalScenesCount').textContent = ep.scenes.length;
+  const scContainer = document.getElementById('sceneListContainer');
+  scContainer.innerHTML = '';
 
-  currentEp.scenes.forEach((sc, index) => {
-    const char = appData.characters.find(c => c.id === sc.charId) || { name: 'راوي', avatar: '' };
-    const row = document.createElement('div');
-    row.className = 'item-row';
-    row.innerHTML = `
-      <div class="item-info">
-        <h4><span class="badge">#${index + 1}</span> ${char.name} <span class="badge">${sc.duration}ث</span></h4>
-        <p>${sc.text}</p>
+  ep.scenes.forEach((sc, i) => {
+    const ch = studioDB.characters.find(c => c.id === sc.charId) || { name: 'شخصية', gender: 'boy' };
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = `
+      <div style="flex:1; min-width:0;">
+        <strong style="font-size:12px; color:var(--accent);">#${i + 1} ${ch.name} (${sc.dur}ث)</strong>
+        <p style="font-size:12px; color:#e2e8f0; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sc.text}</p>
       </div>
-      <button class="btn btn-danger" onclick="deleteScene('${sc.id}')">حذف</button>
+      <button class="btn btn-danger" onclick="removeScene('${sc.id}')">حذف</button>
     `;
-    scenesList.appendChild(row);
+    scContainer.appendChild(div);
   });
 
-  drawPreviewFrame();
+  drawStaticPreview();
 }
 
-function getCurrentEpisode() {
-  return appData.episodes.find(e => e.id === appData.currentEpId) || appData.episodes[0];
+function switchEpisode() {
+  studioDB.activeEpId = document.getElementById('epSelector').value;
+  saveDB();
+  refreshUI();
 }
 
-function changeEpisode() {
-  appData.currentEpId = document.getElementById('episodeSelect').value;
-  saveData();
-  renderAll();
-}
-
-function addEpisode() {
-  const title = document.getElementById('newEpName').value.trim();
+function createEpisode() {
+  const title = document.getElementById('newEpTitle').value.trim();
   if (!title) return;
-  const newEp = { id: 'ep_' + Date.now(), title, scenes: [] };
-  appData.episodes.push(newEp);
-  appData.currentEpId = newEp.id;
-  document.getElementById('newEpName').value = '';
-  saveData();
-  renderAll();
+  const ep = { id: 'ep_' + Date.now(), title, scenes: [] };
+  studioDB.episodes.push(ep);
+  studioDB.activeEpId = ep.id;
+  document.getElementById('newEpTitle').value = '';
+  saveDB();
+  refreshUI();
 }
 
-// إضافة شخصية مع صورة
-function addCharacter() {
-  const name = document.getElementById('charName').value.trim();
-  const role = document.getElementById('charRole').value.trim() || 'شخصية درامية';
-  const pitch = parseFloat(document.getElementById('charPitch').value);
-  const fileInput = document.getElementById('charImgInput');
+function saveNewCharacter() {
+  const name = document.getElementById('chName').value.trim();
+  if (!name) return alert('اكتب اسم الشخصية أولاً');
+  const gender = document.getElementById('chGender').value;
+  const hairColor = document.getElementById('chHairColor').value;
+  const eyeColor = document.getElementById('chEyeColor').value;
+  const clothColor = document.getElementById('chClothColor').value;
+  const hairStyle = document.getElementById('chHairStyle').value;
+  const outfit = document.getElementById('chOutfit').value;
+  const voice = document.getElementById('chVoicePreset').value;
+  const fileInput = document.getElementById('chCustomImg');
 
-  if (!name) return alert('يرجى إدخال اسم الشخصية');
-
-  const finishAdd = (avatarData) => {
-    appData.characters.push({
-      id: 'c_' + Date.now(),
-      name,
-      role,
-      pitch,
-      avatar: avatarData
+  const finalize = (imgData) => {
+    studioDB.characters.push({
+      id: 'ch_' + Date.now(), name, gender, hairColor, eyeColor, clothColor, hairStyle, outfit, voice, customImg: imgData
     });
-    document.getElementById('charName').value = '';
-    document.getElementById('charRole').value = '';
+    document.getElementById('chName').value = '';
     fileInput.value = '';
-    saveData();
-    renderAll();
+    saveDB();
+    refreshUI();
+    alert('تم حفظ شخصية الأنمي بنجاح!');
   };
 
   if (fileInput.files && fileInput.files[0]) {
     const reader = new FileReader();
-    reader.onload = (e) => resizeImage(e.target.result, 200, 200, finishAdd);
+    reader.onload = e => finalize(e.target.result);
     reader.readAsDataURL(fileInput.files[0]);
   } else {
-    finishAdd(createDefaultAvatar('#00d2ff', name.slice(0, 6)));
+    finalize(null);
   }
 }
 
-function deleteChar(id) {
-  if (appData.characters.length <= 1) return alert('يجب بقاء شخصية واحدة على الأقل');
-  appData.characters = appData.characters.filter(c => c.id !== id);
-  saveData();
-  renderAll();
+function removeCharacter(id) {
+  if (studioDB.characters.length <= 1) return alert('يجب بقاء شخصية واحدة على الأقل');
+  studioDB.characters = studioDB.characters.filter(c => c.id !== id);
+  saveDB();
+  refreshUI();
 }
 
-// إضافة مشهد
-function addScene() {
-  const charId = document.getElementById('sceneChar').value;
-  const text = document.getElementById('sceneText').value.trim();
-  const bgType = document.getElementById('sceneBgType').value;
-  const effect = document.getElementById('sceneEffect').value;
-  const duration = parseInt(document.getElementById('sceneDuration').value) || 5;
-  const lang = document.getElementById('sceneLang').value;
-  const bgFile = document.getElementById('sceneBgUpload');
+function saveNewScene() {
+  const charId = document.getElementById('scChar').value;
+  const emotion = document.getElementById('scEmotion').value;
+  const text = document.getElementById('scText').value.trim();
+  const bg = document.getElementById('scBg').value;
+  const fx = document.getElementById('scFx').value;
+  const pos = document.getElementById('scPos').value;
+  const dur = parseInt(document.getElementById('scDur').value) || 5;
+  const lang = document.getElementById('scLang').value;
+  const bgInput = document.getElementById('scCustomBg');
 
-  if (!text) return alert('اكتب نص الحوار أو السرد أولاً');
+  if (!text) return alert('اكتب نص الحوار للمشهد');
 
-  const saveScene = (customBgData) => {
-    const ep = getCurrentEpisode();
+  const finalize = (bgData) => {
+    const ep = getActiveEpisode();
     ep.scenes.push({
-      id: 's_' + Date.now(),
-      charId,
-      text,
-      bgType: customBgData ? 'custom' : bgType,
-      customBg: customBgData,
-      effect,
-      duration,
-      lang
+      id: 's_' + Date.now(), charId, emotion, text,
+      bg: bgData ? 'custom' : bg, customBg: bgData, fx, pos, dur, lang
     });
-    document.getElementById('sceneText').value = '';
-    bgFile.value = '';
-    saveData();
-    renderAll();
-    alert('تمت إضافة المشهد بنجاح!');
+    document.getElementById('scText').value = '';
+    bgInput.value = '';
+    saveDB();
+    refreshUI();
+    alert('تمت إضافة المشهد!');
   };
 
-  if (bgFile.files && bgFile.files[0]) {
+  if (bgInput.files && bgInput.files[0]) {
     const reader = new FileReader();
-    reader.onload = (e) => resizeImage(e.target.result, 640, 360, saveScene);
-    reader.readAsDataURL(bgFile.files[0]);
+    reader.onload = e => finalize(e.target.result);
+    reader.readAsDataURL(bgInput.files[0]);
   } else {
-    saveScene(null);
+    finalize(null);
   }
 }
 
-function deleteScene(id) {
-  const ep = getCurrentEpisode();
+function removeScene(id) {
+  const ep = getActiveEpisode();
   ep.scenes = ep.scenes.filter(s => s.id !== id);
-  saveData();
-  renderAll();
+  saveDB();
+  refreshUI();
 }
 
-// توليد المشاهد تلقائياً من نص طويل
-function autoGenerateScenes() {
-  const raw = document.getElementById('bulkScript').value.trim();
-  if (!raw) return alert('اكتب القصة أو المشاهد أولاً');
+// تحسين الحوار بالذكاء الاصطناعي المدمج
+function enhanceDialogueAI() {
+  const box = document.getElementById('scText');
+  let txt = box.value.trim();
+  if (!txt) {
+    const samples = [
+      'هذه القوة تتدفق في عروقي الآن... لن أسمح لأحد بسحق أحلامي بعد اليوم!',
+      'حتى لو وقف العالم كله ضدي، سأشق طريقي بسيفي الخاص!',
+      'أرجوك لا ترحل... ما زال هناك أمل لإنقاذ الجميع في هذه الليلة!'
+    ];
+    box.value = samples[Math.floor(Math.random() * samples.length)];
+    return;
+  }
+  const prefixes = ['اسمعني جيداً... ', 'في هذه اللحظة الحاسمة، ', 'لن أتراجع أبداً! '];
+  const suffixes = ['... مهما كلفني الأمر!', '، هذه هي البداية فقط!', '!'];
+  const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+  const s = suffixes[Math.floor(Math.random() * suffixes.length)];
+  box.value = p + txt + s;
+}
+
+// قوالب قصص AI جاهزة
+function loadStoryTemplate(type) {
+  const box = document.getElementById('aiStoryBox');
+  if (type === 'murim') {
+    box.value = `في ليلة عاصفة، وقف تشون يو وون وحيداً أمام بوابة الطائفة المظلمة.\nنظام النانو AI: تم اكتمال دمج الفنون القتالية بنسبة 100%، الطاقة جاهزة للإطلاق!\nالأميرة ساكورا: ابتعد عن هناك فوراً، هذه التقنية خطيرة جداً على جسدك!\nتشون يو وون: فات الأوان... لقد حان وقت استعادة كرامتي الآن!`;
+  } else if (type === 'romance') {
+    box.value = `تحت أزهار الساكورا المتساقطة، وقفت ساكورا تنظر إلى الأفق بحزن.\nتشون يو وون: لماذا تقفين هنا وحدكِ بعد انتهاء الدوام؟\nالأميرة ساكورا: كنت أظن أنك نسيت وعدنا القديم تحت هذه الشجرة...\nتشون يو وون: مستحيل أن أنسى، لقد عدت اليوم لأفي بوعدي لكِ.`;
+  } else if (type === 'betrayal') {
+    box.value = `لقد طردوني من العشيرة لأنهم ظنوا أنني بلا موهبة قتالية.\nنظام النانو AI: تم إيقاظ السلالة الملكية الخفية داخل المضيف.\nتشون يو وون: غداً في البطولة الكبرى، سأجعل كل من سخر مني يندم!\nالأميرة ساكورا: أنا أؤمن بك، سأقف بجانبك حتى النهاية.`;
+  } else {
+    box.value = `فُتحت بوابة زرقاء عملاقة في السماء وسحبتنا إلى عالم السحر والسيوف.\nالأميرة ساكورا: أين نحن؟ السماء هنا تحمل قمرين!\nنظام النانو AI: تم تحليل قوانين هذا العالم، تم تفعيل درع الحماية.\nتشون يو وون: يبدو أن مغامرتنا الحقيقية قد بدأت للتو!`;
+  }
+}
+
+function convertStoryToAnime() {
+  const raw = document.getElementById('aiStoryBox').value.trim();
+  if (!raw) return alert('اكتب قصة أو اختر قالباً أولاً');
   const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-  const ep = getCurrentEpisode();
-  const bgs = ['rain_forest', 'nano_lab', 'academy', 'palace'];
-  const fxs = ['zoom_in', 'energy', 'rain', 'shake'];
+  const ep = getActiveEpisode();
+  const bgs = ['murim_rain', 'nano_portal', 'sakura', 'dojo', 'rooftop'];
+  const fxs = ['aura_blue', 'sparks', 'sakura_petals', 'rain', 'aura_red'];
+  const emos = ['smirk', 'normal', 'shocked', 'angry'];
 
   lines.forEach((line, idx) => {
-    const char = appData.characters[idx % appData.characters.length];
+    let chosenChar = studioDB.characters[idx % studioDB.characters.length];
+    let cleanText = line;
+    if (line.includes(':')) {
+      const parts = line.split(':');
+      const speaker = parts[0].trim();
+      const found = studioDB.characters.find(c => speaker.includes(c.name) || c.name.includes(speaker));
+      if (found) chosenChar = found;
+      cleanText = parts.slice(1).join(':').trim();
+    }
     ep.scenes.push({
       id: 's_' + Date.now() + '_' + idx,
-      charId: char.id,
-      text: line,
-      bgType: bgs[idx % bgs.length],
+      charId: chosenChar.id,
+      emotion: emos[idx % emos.length],
+      text: cleanText,
+      bg: bgs[idx % bgs.length],
       customBg: null,
-      effect: fxs[idx % fxs.length],
-      duration: Math.max(4, Math.min(10, Math.ceil(line.length / 12))),
+      fx: fxs[idx % fxs.length],
+      pos: 'center',
+      dur: Math.max(4, Math.min(9, Math.ceil(cleanText.length / 13))),
       lang: 'ar-SA'
     });
   });
 
-  document.getElementById('bulkScript').value = '';
-  saveData();
-  renderAll();
-  switchTab('studio', document.querySelector('.tab-btn'));
-  alert(`تم توليد ${lines.length} مشاهد درامية بنجاح!`);
+  saveDB();
+  refreshUI();
+  openTab('tab-studio', document.querySelector('.nav-btn'));
+  alert(`تم تحويل القصة إلى ${lines.length} مشاهد أنمي متحركة!`);
 }
 
-function resizeImage(dataUrl, maxW, maxH, callback) {
-  const img = new Image();
-  img.onload = () => {
-    const c = document.createElement('canvas');
-    c.width = maxW; c.height = maxH;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0, maxW, maxH);
-    callback(c.toDataURL('image/jpeg', 0.8));
-  };
-  img.src = dataUrl;
-}
+// ================= محرك الصوت والأصوات الأنمي =================
+function speakAnimeVoice(text, lang, presetKey) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const preset = VOICE_PRESETS[presetKey] || { pitch: 1.0, rate: 1.0 };
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang || 'ar-SA';
+  utter.pitch = preset.pitch;
+  utter.rate = preset.rate;
 
-// ================= محرك الإخراج البصري والصوتي =================
-const canvas = document.getElementById('dramaCanvas');
-const ctx = canvas.getContext('2d');
-let isPlaying = false;
-let animFrameId = null;
-let audioCtx = null;
-let bgmInterval = null;
-const imgCache = {};
-
-function resizeCanvas() {
-  const ratio = document.getElementById('aspectRatio').value;
-  if (ratio === '9:16') {
-    canvas.width = 360;
-    canvas.height = 640;
-  } else {
-    canvas.width = 640;
-    canvas.height = 360;
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const langVoices = voices.filter(v => v.lang.startsWith(utter.lang.split('-')[0]));
+    if (langVoices.length > 0) {
+      utter.voice = langVoices[preset.gender === 'girl' && langVoices.length > 1 ? 1 : 0];
+    }
   }
-  drawPreviewFrame();
+  window.speechSynthesis.speak(utter);
 }
 
-function loadCachedImage(src) {
+function previewSelectedVoice() {
+  const key = document.getElementById('chVoicePreset').value;
+  testVoicePreset(key, 'بطل الأنمي');
+}
+
+function testVoicePreset(key, name) {
+  const isGirl = VOICE_PRESETS[key]?.gender === 'girl';
+  const sample = isGirl
+    ? `مرحباً، أنا ${name}! هذه نبرة صوتي في مشاهد الأنمي والدراما.`
+    : `استعد للمعركة! أنا ${name}، وهذه قوتي الحقيقية!`;
+  speakAnimeVoice(sample, 'ar-SA', key);
+}
+
+// ================= محرك رسم الأنمي المتحرك (Canvas) =================
+const canvas = document.getElementById('stageCanvas');
+const ctx = canvas.getContext('2d');
+let playing = false;
+let rafId = null;
+let bgmTimer = null;
+let audioContext = null;
+const cachedImages = {};
+
+function updateCanvasSize() {
+  const r = document.getElementById('ratioSelect').value;
+  canvas.width = r === '9:16' ? 360 : 640;
+  canvas.height = r === '9:16' ? 640 : 360;
+  drawStaticPreview();
+}
+
+function getImg(src) {
   if (!src) return null;
-  if (imgCache[src]) return imgCache[src];
+  if (cachedImages[src]) return cachedImages[src];
   const img = new Image();
   img.src = src;
-  imgCache[src] = img;
+  cachedImages[src] = img;
   return img;
 }
 
-// رسم خلفيات مولّدة بالذكاء الاصطناعي البصري
-function drawGeneratedBackground(type, w, h, time) {
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  if (type === 'rain_forest') {
-    grad.addColorStop(0, '#090d16');
-    grad.addColorStop(1, '#1b2838');
-    ctx.fillStyle = grad;
+// رسم خلفيات الأنمي
+function drawAnimeBackground(bg, w, h, t) {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  if (bg === 'sakura') {
+    g.addColorStop(0, '#ff9a9e');
+    g.addColorStop(0.6, '#fecfef');
+    g.addColorStop(1, '#3b0764');
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    // أشجار ظلّية
-    ctx.fillStyle = '#05080f';
-    for (let i = 0; i < 8; i++) {
-      const x = (i * (w / 7));
-      ctx.fillRect(x, h * 0.2, 18, h * 0.8);
-    }
-  } else if (type === 'nano_lab') {
-    grad.addColorStop(0, '#020617');
-    grad.addColorStop(1, '#0c4a6e');
-    ctx.fillStyle = grad;
+    // شجرة ساكورا
+    ctx.fillStyle = '#2e1065';
+    ctx.fillRect(w * 0.08, h * 0.25, 24, h * 0.75);
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath();
+    ctx.arc(w * 0.12, h * 0.25, 75, 0, Math.PI * 2);
+    ctx.arc(w * 0.24, h * 0.2, 60, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (bg === 'murim_rain') {
+    g.addColorStop(0, '#020617');
+    g.addColorStop(1, '#0f172a');
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    // دوائر طاقة النانو
-    ctx.strokeStyle = 'rgba(0, 210, 255, 0.35)';
-    ctx.lineWidth = 2;
-    for (let r = 30; r < w * 0.6; r += 35) {
+    // قمر عملاق
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.15)';
+    ctx.beginPath();
+    ctx.arc(w * 0.8, h * 0.22, 48, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (bg === 'nano_portal') {
+    g.addColorStop(0, '#030712');
+    g.addColorStop(1, '#083344');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.4)';
+    ctx.lineWidth = 2.5;
+    for (let i = 1; i <= 5; i++) {
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, r + Math.sin(time * 3) * 5, 0, Math.PI * 2);
+      ctx.arc(w / 2, h * 0.45, i * 32 + Math.sin(t * 4) * 5, 0, Math.PI * 2);
       ctx.stroke();
     }
-  } else if (type === 'academy') {
-    grad.addColorStop(0, '#27130a');
-    grad.addColorStop(1, '#78350f');
-    ctx.fillStyle = grad;
+  } else if (bg === 'rooftop') {
+    g.addColorStop(0, '#f97316');
+    g.addColorStop(0.5, '#db2777');
+    g.addColorStop(1, '#1e1b4b');
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    // أعمدة معبد
-    ctx.fillStyle = '#1c0d06';
-    ctx.fillRect(w * 0.1, h * 0.15, 28, h * 0.85);
-    ctx.fillRect(w * 0.85, h * 0.15, 28, h * 0.85);
   } else {
-    grad.addColorStop(0, '#1e1b4b');
-    grad.addColorStop(1, '#311042');
-    ctx.fillStyle = grad;
+    g.addColorStop(0, '#1e1b4b');
+    g.addColorStop(1, '#090d16');
+    ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   }
 }
 
-// رسم المؤثرات
-function drawEffects(effect, w, h, time) {
-  if (effect === 'rain') {
-    ctx.strokeStyle = 'rgba(180, 220, 255, 0.45)';
-    ctx.lineWidth = 1.5;
-    for (let i = 0; i < 65; i++) {
-      const rx = (i * 53 + time * 300) % w;
-      const ry = (i * 97 + time * 700) % h;
+// رسم شخصية أنمي متكاملة متحركة (شعر، عيون أنمي، ملابس، حركة فم)
+function drawAnimeCharacter(char, emotion, pos, w, h, t, isSpeaking) {
+  let cx = w * 0.5;
+  if (pos === 'left') cx = w * 0.28;
+  if (pos === 'right') cx = w * 0.72;
+
+  const breathe = Math.sin(t * 3.5) * 4;
+  const cy = h * 0.46 + breathe;
+  const scale = Math.min(w, h) / 360;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // إذا رفع المستخدم صورة خاصة
+  if (char.customImg) {
+    const img = getImg(char.customImg);
+    if (img && img.complete) {
       ctx.beginPath();
-      ctx.moveTo(rx, ry);
-      ctx.lineTo(rx - 4, ry + 16);
-      ctx.stroke();
+      ctx.arc(0, -20, 68, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, -68, -88, 136, 136);
+      ctx.restore();
+      return;
     }
-  } else if (effect === 'energy') {
-    ctx.fillStyle = '#00f2fe';
-    for (let i = 0; i < 30; i++) {
-      const px = (Math.sin(time * 2 + i) * 0.5 + 0.5) * w;
-      const py = (Math.cos(time * 1.5 + i * 2) * 0.5 + 0.5) * h;
+  }
+
+  // 1. الشعر الخلفي (للبنات أو الشعر الطويل)
+  ctx.fillStyle = char.hairColor;
+  if (char.gender === 'girl' || char.hairStyle === 'long') {
+    ctx.beginPath();
+    ctx.roundRect(-56, -75, 112, 165, 35);
+    ctx.fill();
+  }
+
+  // 2. الجسم والملابس (رداء أنمي/موريم/أكاديمية)
+  ctx.fillStyle = char.clothColor;
+  ctx.beginPath();
+  ctx.moveTo(-65, 130);
+  ctx.lineTo(-45, 38);
+  ctx.lineTo(45, 38);
+  ctx.lineTo(65, 130);
+  ctx.closePath();
+  ctx.fill();
+
+  // ياقة الملابس
+  ctx.strokeStyle = char.eyeColor;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-22, 38);
+  ctx.lineTo(0, 72);
+  ctx.lineTo(22, 38);
+  ctx.stroke();
+
+  // 3. الرقبة والوجه
+  ctx.fillStyle = '#fde6d8';
+  ctx.fillRect(-12, 22, 24, 24);
+
+  // شكل وجه الأنمي (ذقن مدبب)
+  ctx.beginPath();
+  ctx.moveTo(-42, -35);
+  ctx.quadraticCurveTo(-44, 15, 0, 32);
+  ctx.quadraticCurveTo(44, 15, 42, -35);
+  ctx.arc(0, -35, 42, 0, Math.PI, true);
+  ctx.fill();
+
+  // 4. عيون الأنمي اللامعة
+  const eyeY = -12;
+  [-18, 18].forEach(ex => {
+    // بياض العين
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(ex, eyeY, 11, char.gender === 'girl' ? 10 : 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // القزحية الملونة
+    ctx.fillStyle = char.eyeColor;
+    ctx.beginPath();
+    ctx.arc(ex, eyeY, char.gender === 'girl' ? 7.5 : 6.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // بؤبؤ العين
+    ctx.fillStyle = '#090d16';
+    ctx.beginPath();
+    ctx.arc(ex, eyeY, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // لمعة الأنمي البيضاء
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(ex - 2.5, eyeY - 2.5, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // 5. الحواجب حسب التعبير
+  ctx.strokeStyle = char.hairColor;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (emotion === 'angry') {
+    ctx.moveTo(-30, -28); ctx.lineTo(-8, -21);
+    ctx.moveTo(30, -28); ctx.lineTo(8, -21);
+  } else if (emotion === 'sad') {
+    ctx.moveTo(-30, -21); ctx.lineTo(-8, -28);
+    ctx.moveTo(30, -21); ctx.lineTo(8, -28);
+  } else {
+    ctx.moveTo(-29, -25); ctx.lineTo(-9, -25);
+    ctx.moveTo(29, -25); ctx.lineTo(9, -25);
+  }
+  ctx.stroke();
+
+  // 6. الفم المتحرك مع الكلام (Lip-Sync)
+  const mouthOpen = isSpeaking ? Math.abs(Math.sin(t * 16)) * 7 : 0;
+  ctx.fillStyle = '#be123c';
+  ctx.strokeStyle = '#881337';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  if (mouthOpen > 1.5) {
+    ctx.ellipse(0, 14, 7, mouthOpen, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (emotion === 'smirk' || emotion === 'happy') {
+    ctx.arc(0, 10, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  } else {
+    ctx.moveTo(-6, 14); ctx.lineTo(6, 14);
+    ctx.stroke();
+  }
+
+  // 7. غرة الشعر الأمامية (خصلات أنمي)
+  ctx.fillStyle = char.hairColor;
+  ctx.beginPath();
+  ctx.moveTo(-48, -25);
+  ctx.quadraticCurveTo(-45, -82, 0, -82);
+  ctx.quadraticCurveTo(45, -82, 48, -25);
+  ctx.lineTo(32, -42);
+  ctx.lineTo(16, -24);
+  ctx.lineTo(0, -45);
+  ctx.lineTo(-16, -24);
+  ctx.lineTo(-32, -42);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+// رسم المؤثرات البصرية فوق المشهد
+function drawSceneFX(fx, w, h, t) {
+  if (fx === 'aura_blue' || fx === 'aura_red') {
+    const color = fx === 'aura_blue' ? '0, 229, 255' : '239, 68, 68';
+    const grad = ctx.createRadialGradient(w / 2, h * 0.5, 20, w / 2, h * 0.5, w * 0.45);
+    grad.addColorStop(0, `rgba(${color}, 0.35)`);
+    grad.addColorStop(1, `rgba(${color}, 0)`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  } else if (fx === 'sakura_petals') {
+    ctx.fillStyle = '#fbcfe8';
+    for (let i = 0; i < 28; i++) {
+      const px = (i * 47 + t * 65) % w;
+      const py = (i * 83 + t * 90) % h;
       ctx.beginPath();
-      ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+      ctx.ellipse(px, py, 5, 3, t + i, 0, Math.PI * 2);
       ctx.fill();
     }
-  } else if (effect === 'flash') {
-    if (Math.sin(time * 12) > 0.92) {
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.fillRect(0, 0, w, h);
+  } else if (fx === 'rain') {
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 60; i++) {
+      const rx = (i * 59 + t * 260) % w;
+      const ry = (i * 97 + t * 680) % h;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 4, ry + 15);
+      ctx.stroke();
+    }
+  } else if (fx === 'sparks') {
+    ctx.fillStyle = '#fbbf24';
+    for (let i = 0; i < 25; i++) {
+      const sx = (Math.sin(t * 2 + i) * 0.5 + 0.5) * w;
+      const sy = h - ((t * 140 + i * 40) % h);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 }
 
-function renderSceneFrame(scene, progress, time) {
+function renderFrame(scene, progress, t, isLive) {
   const w = canvas.width;
   const h = canvas.height;
   ctx.save();
 
-  // الفلتر البصري
-  const filter = document.getElementById('visualFilter').value;
-  if (filter === 'manhwa') ctx.filter = 'contrast(125%) saturate(145%)';
-  else if (filter === 'noir') ctx.filter = 'grayscale(90%) contrast(140%)';
-  else if (filter === 'cyber') ctx.filter = 'hue-rotate(180deg) saturate(150%)';
-  else if (filter === 'vintage') ctx.filter = 'sepia(55%) contrast(110%)';
-  else ctx.filter = 'none';
+  const filter = document.getElementById('globalFilter').value;
+  if (filter === 'anime') ctx.filter = 'saturate(135%) contrast(112%)';
+  else if (filter === 'murim') ctx.filter = 'contrast(135%) brightness(90%)';
+  else if (filter === 'romance') ctx.filter = 'sepia(20%) saturate(130%)';
+  else if (filter === 'cyber') ctx.filter = 'hue-rotate(190deg) saturate(140%)';
+  else if (filter === 'bw') ctx.filter = 'grayscale(100%) contrast(150%)';
 
-  // حركة الكاميرا
-  if (scene.effect === 'zoom_in') {
-    const scale = 1 + progress * 0.15;
+  if (scene.fx === 'zoom') {
+    const z = 1 + progress * 0.14;
     ctx.translate(w / 2, h / 2);
-    ctx.scale(scale, scale);
+    ctx.scale(z, z);
     ctx.translate(-w / 2, -h / 2);
-  } else if (scene.effect === 'shake') {
-    const dx = (Math.random() - 0.5) * 10;
-    const dy = (Math.random() - 0.5) * 10;
-    ctx.translate(dx, dy);
+  } else if (scene.fx === 'aura_red') {
+    ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
   }
 
-  // رسم الخلفية
-  if (scene.bgType === 'custom' && scene.customBg) {
-    const bgImg = loadCachedImage(scene.customBg);
-    if (bgImg && bgImg.complete) ctx.drawImage(bgImg, 0, 0, w, h);
+  if (scene.bg === 'custom' && scene.customBg) {
+    const img = getImg(scene.customBg);
+    if (img && img.complete) ctx.drawImage(img, 0, 0, w, h);
   } else {
-    drawGeneratedBackground(scene.bgType, w, h, time);
+    drawAnimeBackground(scene.bg, w, h, t);
   }
 
-  // المؤثرات الجوية
-  drawEffects(scene.effect, w, h, time);
+  const char = studioDB.characters.find(c => c.id === scene.charId) || studioDB.characters[0];
+  if (char) {
+    drawAnimeCharacter(char, scene.emotion, scene.pos, w, h, t, isLive && progress < 0.85);
+  }
+
+  drawSceneFX(scene.fx, w, h, t);
   ctx.restore();
 
-  // رسم الشخصية المتحدثة
-  const char = appData.characters.find(c => c.id === scene.charId) || appData.characters[0];
-  if (char && char.avatar) {
-    const avImg = loadCachedImage(char.avatar);
-    if (avImg && avImg.complete) {
-      const size = Math.min(w, h) * 0.32;
-      const x = (w - size) / 2;
-      const y = h * 0.14 + Math.sin(time * 3) * 4;
-      
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.drawImage(avImg, x, y, size, size);
-      ctx.restore();
+  // صندوق الحوار السينمائي السفلي
+  const boxH = h * 0.27;
+  const boxY = h - boxH - 10;
+  ctx.fillStyle = 'rgba(7, 9, 14, 0.86)';
+  ctx.beginPath();
+  ctx.roundRect(12, boxY, w - 24, boxH, 10);
+  ctx.fill();
+  ctx.strokeStyle = char && char.gender === 'girl' ? '#ff2a85' : '#00e5ff';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
 
-      ctx.strokeStyle = '#00d2ff';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-  }
-
-  // شريط الترجمة السينمائي السفلي
-  const boxH = h * 0.28;
-  const boxY = h - boxH - 12;
-  ctx.fillStyle = 'rgba(10, 14, 23, 0.85)';
-  ctx.fillRect(14, boxY, w - 28, boxH);
-  ctx.strokeStyle = '#00d2ff';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(14, boxY, w - 28, boxH);
-
-  // اسم المتحدث
-  ctx.fillStyle = '#00d2ff';
+  // اسم الشخصية
+  ctx.fillStyle = char && char.gender === 'girl' ? '#ff2a85' : '#00e5ff';
   ctx.font = 'bold 14px sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText(char ? char.name : '', w - 26, boxY + 22);
+  ctx.fillText(char ? char.name : '', w - 24, boxY + 21);
 
-  // نص الحوار (تأثير الكتابة التدريجية)
-  const visibleChars = Math.floor(scene.text.length * Math.min(1, progress * 1.6));
-  const currentText = scene.text.slice(0, visibleChars);
+  // النص المتحرك
+  const showLen = isLive ? Math.floor(scene.text.length * Math.min(1, progress * 1.5)) : scene.text.length;
   ctx.fillStyle = '#ffffff';
-  ctx.font = '14px sans-serif';
-  wrapCanvasText(ctx, currentText, w - 26, boxY + 46, w - 52, 20);
+  ctx.font = '13px sans-serif';
+  drawWrappedText(ctx, scene.text.slice(0, showLen), w - 24, boxY + 43, w - 48, 19);
 }
 
-function wrapCanvasText(context, text, x, y, maxWidth, lineHeight) {
+function drawWrappedText(context, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
-  for (let n = 0; n < words.length; n++) {
-    const testLine = line + words[n] + ' ';
-    const metrics = context.measureText(testLine);
-    if (metrics.width > maxWidth && n > 0) {
+  for (let i = 0; i < words.length; i++) {
+    const test = line + words[i] + ' ';
+    if (context.measureText(test).width > maxWidth && i > 0) {
       context.fillText(line, x, y);
-      line = words[n] + ' ';
+      line = words[i] + ' ';
       y += lineHeight;
     } else {
-      line = testLine;
+      line = test;
     }
   }
   context.fillText(line, x, y);
 }
 
-function drawPreviewFrame() {
-  const ep = getCurrentEpisode();
+function drawStaticPreview() {
+  const ep = getActiveEpisode();
   if (ep && ep.scenes.length > 0) {
-    renderSceneFrame(ep.scenes[0], 1, 0);
-  } else {
-    ctx.fillStyle = '#0b0e14';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '14px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('أضف مشاهد للحلقة لبدء العرض', canvas.width / 2, canvas.height / 2);
+    renderFrame(ep.scenes[0], 0.5, 1.2, false);
   }
 }
 
-// نطق الحوار صوتياً
-function speakLine(text, lang, pitch) {
-  if (!('speechSynthesis' in window) || lang === 'mute') return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang;
-  utter.pitch = pitch || 1.0;
-  utter.rate = 0.95;
-  window.speechSynthesis.speak(utter);
-}
-
-// موسيقى درامية مولّدة برمجياً
-function startDramaticMusic() {
-  const mode = document.getElementById('bgmMode').value;
-  if (mode === 'none') return;
+// موسيقى درامية خلفية
+function startBGM() {
+  const style = document.getElementById('musicStyle').value;
+  if (style === 'none') return;
   try {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const notes = mode === 'epic' ? [110, 130.8, 146.8, 164.8] :
-                  mode === 'sad' ? [220, 196, 174.6, 164.8] : [130.8, 138.6, 146.8, 130.8];
-    let step = 0;
-    bgmInterval = setInterval(() => {
-      if (!isPlaying) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = mode === 'epic' ? 'sawtooth' : 'sine';
-      osc.frequency.value = notes[step % notes.length];
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const chords = style === 'battle' ? [110, 130.8, 146.8, 164.8] :
+                   style === 'emotional' ? [261.6, 246.9, 220, 196] : [130.8, 138.6, 130.8, 123.5];
+    let idx = 0;
+    bgmTimer = setInterval(() => {
+      if (!playing) return;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = style === 'battle' ? 'sawtooth' : 'sine';
+      osc.frequency.value = chords[idx % chords.length];
+      gain.gain.setValueAtTime(0.035, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.85);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(audioContext.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + 0.9);
-      step++;
-    }, 950);
+      osc.stop(audioContext.currentTime + 0.85);
+      idx++;
+    }, 900);
   } catch (e) {}
 }
 
-function stopDramaticMusic() {
-  clearInterval(bgmInterval);
-  if (audioCtx) {
-    audioCtx.close().catch(() => {});
-    audioCtx = null;
+function stopBGM() {
+  clearInterval(bgmTimer);
+  if (audioContext) {
+    audioContext.close().catch(() => {});
+    audioContext = null;
   }
 }
 
-// تشغيل الحلقة كاملة
-function playEpisode(onComplete) {
-  const ep = getCurrentEpisode();
-  if (!ep || ep.scenes.length === 0) return alert('لا توجد مشاهد في هذه الحلقة');
+function playDrama(onFinish) {
+  const ep = getActiveEpisode();
+  if (!ep || ep.scenes.length === 0) return alert('أضف مشاهد للحلقة أولاً');
 
-  stopEpisode();
-  isPlaying = true;
-  startDramaticMusic();
+  stopDrama();
+  playing = true;
+  startBGM();
 
-  let sceneIdx = 0;
-  let sceneStartTime = performance.now();
+  let currentIdx = 0;
+  let startTime = performance.now();
 
-  const triggerSpeech = (idx) => {
-    const sc = ep.scenes[idx];
-    const ch = appData.characters.find(c => c.id === sc.charId);
-    speakLine(sc.text, sc.lang, ch ? ch.pitch : 1.0);
+  const playVoiceForScene = (i) => {
+    const sc = ep.scenes[i];
+    const ch = studioDB.characters.find(c => c.id === sc.charId);
+    speakAnimeVoice(sc.text, sc.lang, ch ? ch.voice : 'boy_hero');
   };
 
-  triggerSpeech(0);
+  playVoiceForScene(0);
 
-  function loop(now) {
-    if (!isPlaying) return;
-    const sc = ep.scenes[sceneIdx];
-    const elapsed = (now - sceneStartTime) / 1000;
-    const progress = Math.min(1, elapsed / sc.duration);
+  function frameLoop(now) {
+    if (!playing) return;
+    const sc = ep.scenes[currentIdx];
+    const elapsed = (now - startTime) / 1000;
+    const prog = Math.min(1, elapsed / sc.dur);
 
-    renderSceneFrame(sc, progress, now / 1000);
+    renderFrame(sc, prog, now / 1000, true);
 
-    if (elapsed >= sc.duration) {
-      sceneIdx++;
-      if (sceneIdx >= ep.scenes.length) {
-        stopEpisode();
-        if (onComplete) onComplete();
+    if (elapsed >= sc.dur) {
+      currentIdx++;
+      if (currentIdx >= ep.scenes.length) {
+        stopDrama();
+        if (onFinish) onFinish();
         return;
       }
-      sceneStartTime = now;
-      triggerSpeech(sceneIdx);
+      startTime = now;
+      playVoiceForScene(currentIdx);
     }
-    animFrameId = requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(frameLoop);
   }
 
-  animFrameId = requestAnimationFrame(loop);
+  rafId = requestAnimationFrame(frameLoop);
 }
 
-function stopEpisode() {
-  isPlaying = false;
-  cancelAnimationFrame(animFrameId);
+function stopDrama() {
+  playing = false;
+  cancelAnimationFrame(rafId);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  stopDramaticMusic();
+  stopBGM();
 }
 
-// تصدير الحلقة كملف فيديو قابل للتحميل
-function exportVideo() {
-  const ep = getCurrentEpisode();
-  if (!ep || ep.scenes.length === 0) return alert('أضف مشاهد أولاً للتصدير');
+function recordAndExport() {
+  const ep = getActiveEpisode();
+  if (!ep || ep.scenes.length === 0) return alert('لا توجد مشاهد للتصدير');
 
-  const status = document.getElementById('exportStatus');
+  const status = document.getElementById('renderStatus');
   status.style.display = 'block';
-  status.textContent = '⏳ جاري تصوير وتسجيل الحلقة كفيديو... انتظر حتى انتهاء العرض.';
+  status.textContent = '🎬 جاري تسجيل حلقة الأنمي كفيديو... يرجى الانتظار حتى انتهاء العرض.';
 
   const stream = canvas.captureStream(30);
-  const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+  const recorder = new MediaRecorder(stream, { mimeType: mime });
   const chunks = [];
 
   recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
   recorder.onstop = () => {
-    const blob = new Blob(chunks, { type: 'video/webm' });
+    const blob = new Blob(chunks, { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${ep.title}.webm`;
+    a.download = `${ep.title}.${mime === 'video/mp4' ? 'mp4' : 'webm'}`;
     a.click();
-    status.textContent = '✅ تم تصدير الفيديو وحفظه بنجاح!';
+    status.textContent = '✅ تم حفظ فيديو الحلقة في جهازك بنجاح!';
   };
 
   recorder.start();
-  playEpisode(() => {
-    recorder.stop();
-  });
+  playDrama(() => recorder.stop());
 }
 
-// تهيئة التطبيق عند الفتح
-renderAll();
+// تحميل الأصوات عند الجاهزية
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+refreshUI();
 </script>
 </body>
 </html>
